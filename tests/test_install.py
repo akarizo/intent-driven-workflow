@@ -118,6 +118,7 @@ def test_upgrade_adds_missing_template_settings_keys(tmp_path):
 import pathlib  # noqa: E402
 import re  # noqa: E402
 import tarfile  # noqa: E402
+import pytest
 
 INSTALLER = ROOT / "install.sh"
 
@@ -404,11 +405,17 @@ def test_upgrade_lists_suspected_dev_artifacts(tmp_path):
 # ---------------------------------------------------------------- 本仓新增 · scenario: installer-edition#help-names-workflow-repo / upgrade-reregisters-v2-hooks / upgrade-warns-enabled-flight-plugin / upgrade-lists-mod-leftovers
 
 
-V2_HOOKS = (
-    'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/takeoff-gate.py"',
-    'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/slice-gate.py" checkpoint',
-    'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-gate.py"',
-)
+def _v2_hooks():
+    """从模板 hooks.json 读出 takeoff-gate、slice-gate.py checkpoint、stop-gate 三条命令（不钉死写法）。"""
+    hooks = json.loads((ROOT / "template" / ".claude" / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+    cmds = {h["command"] for es in hooks.values() for e in es for h in e.get("hooks") or []}
+    picked = tuple(sorted(c for c in cmds if re.search(
+        r'/\.claude/hooks/(takeoff-gate\.py"$|slice-gate\.py" checkpoint$|stop-gate\.py"$)', c)))
+    assert len(picked) == 3, picked
+    return picked
+
+
+V2_HOOKS = _v2_hooks()
 UNINSTALL = "claude plugin uninstall flight@intent-driven -s project"
 MARKET_REMOVE = "claude plugin marketplace remove intent-driven --scope project"
 
@@ -582,3 +589,105 @@ def test_existing_declaration_kept_and_printed(tmp_path):
     assert p.returncode == 0, p.stderr
     assert decl.read_text(encoding="utf-8") == before
     assert "my-scope" in p.stdout, p.stdout
+
+
+# ---------------------------------------------------------------- scenario: hook-launch-root#upgrade-*
+
+
+_HR_IDENT = re.compile(r'^python3 "(?P<prefix>.*)/\.claude/hooks/(?P<script>[\w.-]+\.py)"(?P<args>( .*)?)$')
+_HR_LEGACY = 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/%s"%s'
+_HR_TOPLEVEL = 'python3 "$(git -C "$CLAUDE_PROJECT_DIR" rev-parse --show-toplevel)/.claude/hooks/%s"%s'
+_HR_CUSTOM = (
+    {"matcher": "Bash", "hooks": [{"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR/scripts/my-hook.py"'}]},
+    {"matcher": "Write|Edit", "hooks": [{"type": "command", "command":
+        'sh -c \'[ -f "$CLAUDE_PROJECT_DIR/.claude/hooks/intent-gate.py" ] && exec python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/intent-gate.py" || exit 0\''}]},
+)
+
+
+def _hr_template_entries():
+    """模板 hooks.json 的 hooks 节：{事件: [条目, ...]}。"""
+    return json.loads((ROOT / "template" / ".claude" / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+
+
+def _hr_template():
+    """模板 hooks.json：{事件: [命令, ...]}。"""
+    return {ev: [h["command"] for e in es for h in e.get("hooks") or []] for ev, es in _hr_template_entries().items()}
+
+
+def _hr_ident(cmd):
+    """命令的模板身份 (脚本, 参数)；不是 python3 "<前缀>/.claude/hooks/<x>.py" 形态返回 None。"""
+    m = _HR_IDENT.match(cmd or "")
+    return (m.group("script"), m.group("args") or "") if m else None
+
+
+def _hr_event_commands(settings, event):
+    data = json.loads(settings.read_text(encoding="utf-8"))
+    return [h.get("command") for e in (data.get("hooks") or {}).get(event, []) for h in e.get("hooks") or []]
+
+
+def _hr_installed(tmp_path):
+    target = tmp_path / "proj"
+    first, _ = run_install_stubbed(tmp_path, target, claude=False)
+    assert first.returncode == 0, first.stderr
+    return target, target / ".claude" / "settings.json"
+
+
+def test_upgrade_replaces_legacy_hook_commands(tmp_path):
+    # Given: 已安装的目标仓库，其 `settings.json` 里每条模板 hook 都是旧写法 `python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/<脚本>.py"[ 参数]`
+    target, settings = _hr_installed(tmp_path)
+    tmpl = _hr_template()
+    idents = {_hr_ident(c) for cs in tmpl.values() for c in cs} - {None}
+    data = json.loads(settings.read_text(encoding="utf-8"))
+    for entries in (data.get("hooks") or {}).values():
+        for e in entries:
+            for h in e.get("hooks") or []:
+                ident = _hr_ident(h.get("command"))
+                if ident in idents:
+                    h["command"] = _HR_LEGACY % ident
+    settings.write_text(json.dumps(data), encoding="utf-8")
+
+    # When: 运行 `install.sh --upgrade`
+    p, _ = run_install_stubbed(tmp_path, target, "--upgrade", claude=False)
+
+    # Then: `settings.json` 里不再有旧写法的命令；模板 `hooks.json` 的每条命令在其事件下恰好出现一次
+    assert p.returncode == 0, p.stderr
+    legacy = sorted(c for c in _hook_commands(settings) if c and c.startswith('python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/'))
+    assert legacy == [], legacy
+    for event, cmds in tmpl.items():
+        got = _hr_event_commands(settings, event)
+        for c in cmds:
+            assert got.count(c) == 1, (event, c, got)
+
+
+def test_upgrade_collapses_variant_registrations(tmp_path):
+    # Given: 已安装的目标仓库，其 `settings.json` 每个模板 hook 在同一事件下另有两条变体注册：旧写法一条、无回退的 git toplevel 写法一条；另有两条用户自定义注册：`python3 "$CLAUDE_PROJECT_DIR/scripts/my-hook.py"`，以及用 `sh -c` 包装、调用 `.claude/hooks/intent-gate.py` 的命令
+    target, settings = _hr_installed(tmp_path)
+    data = json.loads(settings.read_text(encoding="utf-8"))
+    hooks = data.setdefault("hooks", {})
+    for event, entries in _hr_template_entries().items():
+        bucket = hooks.setdefault(event, [])
+        for e in entries:
+            for h in e.get("hooks") or []:
+                ident = _hr_ident(h["command"])
+                for form in (_HR_LEGACY, _HR_TOPLEVEL):
+                    extra = {"hooks": [{"type": "command", "command": form % ident}]}
+                    if "matcher" in e:
+                        extra = {"matcher": e["matcher"], **extra}
+                    bucket.append(extra)
+    hooks.setdefault("PreToolUse", []).extend(json.loads(json.dumps(list(_HR_CUSTOM))))
+    settings.write_text(json.dumps(data), encoding="utf-8")
+
+    # When: 运行 `install.sh --upgrade`
+    p, _ = run_install_stubbed(tmp_path, target, "--upgrade", claude=False)
+
+    # Then: 每个事件下，每个模板脚本加参数只剩一条 `python3 "..."` 形态的注册，且等于模板命令；两条用户自定义注册原样保留
+    assert p.returncode == 0, p.stderr
+    for event, cmds in _hr_template().items():
+        got = _hr_event_commands(settings, event)
+        for c in cmds:
+            ident = _hr_ident(c)
+            same = [g for g in got if _hr_ident(g) == ident]
+            assert same == [c], (event, ident, same)
+    custom = {h["command"] for e in _HR_CUSTOM for h in e["hooks"]}
+    pre = _hr_event_commands(settings, "PreToolUse")
+    assert custom <= set(pre), pre

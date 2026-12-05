@@ -307,7 +307,7 @@ merge_settings() {
   fi
   local status
   status=$(python3 - "$settings" "$fragment" "$template_settings" <<'PY'
-import copy, json, os, sys
+import copy, json, os, re, sys
 settings_path, fragment_path, template_path = sys.argv[1], sys.argv[2], sys.argv[3]
 with open(fragment_path, encoding="utf-8") as f:
     frag = json.load(f)
@@ -328,6 +328,39 @@ def key(entry):
     return tuple(h.get("command") for h in entry.get("hooks", []))
 
 changed = False
+
+# 归一：同一事件下，模板脚本加参数（身份）相同、命令串又不等于模板写法的 python3 "<前缀>/.claude/hooks/<脚本>.py" 注册删掉；其他形态原样保留
+IDENT = re.compile(r'^python3 "(?P<prefix>.*)/\.claude/hooks/(?P<script>[\w.-]+\.py)"(?P<args>( .*)?)$')
+
+def ident(cmd):
+    m = IDENT.match(cmd) if isinstance(cmd, str) else None
+    return (m.group("script"), m.group("args") or "") if m else None
+
+for event, entries in frag.get("hooks", {}).items():
+    tmpl_cmds = {}
+    for e in entries:
+        for h in e.get("hooks", []):
+            i = ident(h.get("command"))
+            if i:
+                tmpl_cmds[i] = h.get("command")
+    if not tmpl_cmds or not isinstance(hooks.get(event), list):
+        continue
+    kept_entries = []
+    for e in hooks[event]:
+        hs = e.get("hooks") if isinstance(e, dict) else None
+        if not isinstance(hs, list):
+            kept_entries.append(e)
+            continue
+        kept = [h for h in hs if not (isinstance(h, dict) and ident(h.get("command")) in tmpl_cmds
+                                      and h.get("command") != tmpl_cmds[ident(h.get("command"))])]
+        if len(kept) != len(hs):
+            changed = True
+            if not kept:
+                continue
+            e = dict(e, hooks=kept)
+        kept_entries.append(e)
+    hooks[event] = kept_entries
+
 for event, entries in frag.get("hooks", {}).items():
     bucket = hooks.setdefault(event, [])
     seen = {key(e) for e in bucket}

@@ -62,7 +62,7 @@ def test_模块可被加载():
     # Then: 加载成功且暴露三个阈值常量
     assert ml.LINE_WARN == 400
     assert ml.LINE_ERR == 700
-    assert ml.INDEX_BUDGET == 28 * 1024
+    assert ml.INDEX_BUDGET == 16 * 1024
 
 
 # ---------------------------------------------------------------- 组 2 目录推导
@@ -303,7 +303,7 @@ def test_行长按UTF8字节而非字符计(mem):
 
 
 def test_常驻索引总量超线报warn(mem):
-    # Given: 一级索引自身就超过 28 KB
+    # Given: 一级索引自身就超过 16 KB
     filler = "- [t](e.md) — " + "x" * 300
     index(mem, *([filler] * 100))
     write(mem, "e.md", "内容")
@@ -320,9 +320,9 @@ def test_常驻索引总量超线报warn(mem):
 def test_二级索引不计入常驻总量(mem):
     # Given: MEMORY.md 自身在预算内，但加上二级索引就会超线
     filler = "- [t](e.md) — " + "x" * 300
-    index(mem, *([filler] * 60))                       # ~19 KB，在 28 KB 内
+    index(mem, *([filler] * 40))                       # ~12.7 KB，在 16 KB 内
     (mem / "index-big.md").write_text(
-        "\n".join([filler] * 60), encoding="utf-8")    # 再 ~19 KB
+        "\n".join([filler] * 40), encoding="utf-8")    # 再 ~12.7 KB
     write(mem, "e.md", "内容")
     assert (mem / "MEMORY.md").stat().st_size < ml.INDEX_BUDGET
     assert ((mem / "MEMORY.md").stat().st_size
@@ -431,10 +431,56 @@ def test_main三种入参(mem, monkeypatch, capsys):
     write(mem, "known.md", "内容")
     write(mem, "orphan.md", "内容")
     monkeypatch.setattr(ml, "memory_dir_for", lambda root: mem)
-    # When/Then: 无参与 --all 都走全量，有 ERROR 返回 2
+    # When: 无参与 --all 都走全量
+    # Then: 有 ERROR 返回 2
     assert ml.main([]) == 2
     assert ml.main(["--all"]) == 2
     capsys.readouterr()
-    # When/Then: --hook 且目标不在 memory 内 → 静默 0
+    # When: --hook 且目标不在 memory 内
+    # Then: 静默返回 0
     feed(monkeypatch, {"tool_input": {"file_path": "/tmp/other.py"}})
     assert ml.main(["--hook"]) == 0
+
+
+def _index_of_size(mem, size):
+    """写一级索引 MEMORY.md，使其 UTF-8 字节数恰为 size；每行不超过 300 字节。"""
+    head = "# Memory Index\n\n"
+    stem = "- [t](e.md) — "
+    line = stem + "x" * (300 - len(stem.encode("utf-8")) - 1) + "\n"
+    body = head
+    while len((body + line).encode("utf-8")) + len(stem.encode("utf-8")) + 1 <= size:
+        body += line
+    pad = size - len(body.encode("utf-8")) - len(stem.encode("utf-8")) - 1
+    body += stem + "x" * pad + "\n"
+    (mem / "MEMORY.md").write_text(body, encoding="utf-8")
+    return (mem / "MEMORY.md").stat().st_size
+
+
+def test_resident_index_warns_over_16kb(mem):
+    # Given: 一级索引 `MEMORY.md` 的字节数为 16 KB 加 1 字节
+    write(mem, "e.md", "内容")
+    assert _index_of_size(mem, 16 * 1024 + 1) == 16 * 1024 + 1
+    # When: memory-lint 执行检查
+    errs, warns = ml.run(mem)
+    # Then: 报出一条常驻索引总量 warn，含阈值 `16.0KB`；把 `MEMORY.md` 缩到 15 KB 后再检查，不报总量 warn
+    budget_warns = [w for w in warns if "常驻索引" in w]
+    assert len(budget_warns) == 1 and "16.0KB" in budget_warns[0], warns
+    assert _index_of_size(mem, 15 * 1024) == 15 * 1024
+    errs, warns = ml.run(mem)
+    assert [w for w in warns if "常驻索引" in w] == [], warns
+
+
+def test_standard_table_matches_lint_budget():
+    import re
+    # Given: `template/.claude/claudemd-standard.md` §12 预算表
+    text = (REPO_ROOT / "template" / ".claude" / "claudemd-standard.md").read_text(encoding="utf-8")
+    rows = text.splitlines()
+    resident = next(r for r in rows if r.startswith("| memory 常驻索引 |"))
+    per_line = next(r for r in rows if r.startswith("| memory 索引单行 |"))
+    # When: 读出「memory 常驻索引」行的提醒线与「memory 索引单行」行的两档阈值
+    budget_kb = int(re.search(r"提醒\s*>\s*(\d+)\s*KB", resident).group(1))
+    warn_b = int(re.search(r"提醒\s*>\s*(\d+)\s*B", per_line).group(1))
+    err_b = int(re.search(r"拦截\s*>\s*(\d+)\s*B", per_line).group(1))
+    # Then: 常驻索引提醒线为 16 KB，等于 memory-lint 的 `INDEX_BUDGET`；单行两档仍为 400 B 与 700 B，等于 memory-lint 的 `LINE_WARN` 与 `LINE_ERR`
+    assert budget_kb == 16 and budget_kb * 1024 == ml.INDEX_BUDGET, (budget_kb, ml.INDEX_BUDGET)
+    assert (warn_b, err_b) == (400, 700) == (ml.LINE_WARN, ml.LINE_ERR)
