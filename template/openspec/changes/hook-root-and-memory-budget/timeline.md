@@ -1,0 +1,3 @@
+<!-- timeline: ISO时间\t事件\t备注（由 hooks 自动追加） -->
+2026-12-05T10:04:48Z	warm	exit 0, 496.4s red；全量：预热；排队 0.0s · 负载 2.3→3.5/18
+2026-12-05T10:08:00Z	baseline	增量（经锚点 routing-doctor-hardening@851183aaa5，补跑 50 个测试文件 169.0s） ok；排队 0.0s · 负载 3.5→4.3/18

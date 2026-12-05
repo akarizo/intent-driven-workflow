@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "change": "hook-root-and-memory-budget",
+  "gate": {
+    "test": "python3 -m pytest -q tests",
+    "lint": "python3 -m compileall -q template/.claude/hooks",
+    "typecheck": null
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "title": "模板 hook 命令按 git toplevel 定位，安装器升级时同一模板 hook 只留一条",
+      "packet": "slices/S1.md",
+      "owns": [
+        "template/.claude/hooks/hooks.json",
+        "install.sh",
+        "README.md",
+        "tests/test_install.py",
+        "tests/test_hook_launch_root.py"
+      ],
+      "deps": [],
+      "verify": "python3 -m pytest -q tests/test_hook_launch_root.py tests/test_install.py",
+      "scenarios": [
+        "hook-launch-root#subdir-launch-resolves-repo-root-scripts",
+        "hook-launch-root#upgrade-replaces-legacy-hook-commands",
+        "hook-launch-root#upgrade-collapses-variant-registrations"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "分级提醒按 git 仓库根定根",
+      "packet": "slices/S2.md",
+      "owns": [
+        "template/.claude/hooks/intent-reminder.py",
+        "tests/test_intent_reminder_root.py"
+      ],
+      "deps": [],
+      "verify": "python3 -m pytest -q tests/test_intent_reminder_root.py",
+      "scenarios": [
+        "hook-launch-root#reminder-roots-at-git-toplevel"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "常驻索引总量提醒线 28 KB 降到 16 KB，规范预算表同步",
+      "packet": "slices/S3.md",
+      "owns": [
+        "template/.claude/hooks/memory-lint.py",
+        "template/.claude/claudemd-standard.md",
+        "tests/test_memory_lint.py"
+      ],
+      "deps": [],
+      "verify": "python3 -m pytest -q tests/test_memory_lint.py",
+      "scenarios": [
+        "memory-index-integrity#resident-index-warns-over-16kb",
+        "memory-index-integrity#standard-table-matches-lint-budget"
+      ]
+    }
+  ],
+  "scenario_tests": {
+    "hook-launch-root#subdir-launch-resolves-repo-root-scripts": "tests/test_hook_launch_root.py::test_subdir_launch_resolves_repo_root_scripts",
+    "hook-launch-root#upgrade-replaces-legacy-hook-commands": "tests/test_install.py::test_upgrade_replaces_legacy_hook_commands",
+    "hook-launch-root#upgrade-collapses-variant-registrations": "tests/test_install.py::test_upgrade_collapses_variant_registrations",
+    "hook-launch-root#reminder-roots-at-git-toplevel": "tests/test_intent_reminder_root.py::test_reminder_roots_at_git_toplevel",
+    "memory-index-integrity#resident-index-warns-over-16kb": "tests/test_memory_lint.py::test_resident_index_warns_over_16kb",
+    "memory-index-integrity#standard-table-matches-lint-budget": "tests/test_memory_lint.py::test_standard_table_matches_lint_budget"
+  },
+  "routing": {
+    "source": "template/openspec/model-routing.json",
+    "flight": {
+      "executor": {
+        "model": "opus",
+        "effort": "medium"
+      },
+      "executor-large": {
+        "model": "opus",
+        "effort": "medium"
+      },
+      "fixer": {
+        "model": "opus",
+        "effort": "high"
+      },
+      "reviewer": {
+        "model": "opus",
+        "effort": "high"
+      },
+      "integrator": {
+        "model": "sonnet",
+        "effort": "low"
+      }
+    },
+    "ship": {
+      "reviewer": {
+        "model": "opus",
+        "effort": "high"
+      },
+      "followup": {
+        "model": "opus",
+        "effort": "high"
+      }
+    }
+  }
+}
