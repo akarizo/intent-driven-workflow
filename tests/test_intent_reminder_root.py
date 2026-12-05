@@ -1,8 +1,6 @@
-"""hook-launch-root 的 scenario 骨架（strict xfail；切片 S2 实现后去掉标记即解锁）。"""
+"""hook-launch-root 的 scenario 测试：intent-reminder.py 按 git 仓库根定根。"""
 import os
 import subprocess
-
-import pytest
 
 from conftest import ROOT
 
@@ -18,7 +16,6 @@ def _run(project_dir, ceiling):
                           timeout=20, env=env)
 
 
-@pytest.mark.xfail(strict=True, reason="S2 未实现")
 def test_reminder_roots_at_git_toplevel(tmp_path):
     # Given: 一个 git 仓库，根目录有 `openspec/`，子目录 `sub/` 下没有
     repo = tmp_path / "repo"

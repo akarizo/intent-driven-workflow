@@ -2,7 +2,7 @@
 # intent-driven 提醒 · UserPromptSubmit
 # 仅当项目已 intent-driven 初始化(存在 openspec/)时，在每个任务开头注入分级 rubric。
 # 输出到 stdout 的文本会被 Claude Code 作为附加上下文注入；无 openspec/ 则静默。
-import sys, os, json
+import sys, os, json, subprocess
 
 RUBRIC = (
     "[intent-driven] 动代码前先分级：\n"
@@ -22,7 +22,15 @@ def main():
         data = json.loads(raw) if raw.strip() else {}
     except (ValueError, OSError):
         data = {}
-    root = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or os.getcwd()
+    start = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or os.getcwd()
+    root = start
+    try:
+        top = subprocess.run(["git", "-C", start, "rev-parse", "--show-toplevel"],
+                             capture_output=True, text=True, check=False)
+        if top.returncode == 0 and top.stdout.strip():
+            root = top.stdout.strip()
+    except OSError:
+        pass
     if not os.path.isdir(os.path.join(root, "openspec")):
         return
     sys.stdout.write(RUBRIC)
