@@ -12,3 +12,6 @@
 2026-12-05T10:25:32Z	apply-done	blocked=0 blocking=0
 2026-12-05T10:25:48Z	reap	回收 0 个 · 释放 0.0 MB · 归档 0 个 · 保留 0 个
 2026-12-05T10:26:06Z	ship	ready
+2026-12-05T10:26:48Z	ship	ready
+2026-12-05T10:27:15Z	pr-open	https://github.com/akarizo/intent-driven-workflow/pull/32
+2026-12-05T10:29:53Z	ship	ready
