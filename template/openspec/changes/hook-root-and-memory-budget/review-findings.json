@@ -1,0 +1,72 @@
+{
+  "blocked": [],
+  "blocking": [],
+  "deferred": [
+    {
+      "severity": "MEDIUM",
+      "file": "template/.claude/hooks/hooks.json",
+      "line": 9,
+      "summary": "需进一步确认：D1 写法只在 git 失败时回退，没有检查 toplevel 下是否真有脚本。如果安装目标是某个 git 仓库的子目录（例如 monorepo 里的一个包），而会话在该子目录启动，git rev-parse 能成功，但返回的仓库根下没有 .claude/hooks/。这时 python3 打不开文件、退出码为 2：PreToolUse(Write|Edit) 会拦下所有写操作，UserPromptSubmit(intent-reminder) 会拦下每条提示词，会话基本不可用。旧写法在这种布局下是正常的，所以这是一处回退。design 备选 A 正是以「退出 2 → 全拦」为理由被否掉的，本写法在这种布局下又出现了同样的失败。README 没有声明必须装在 git 根，安装器也不做校验。",
+      "fix": "二选一。(1) 命令里按文件是否存在来回退：python3 \"$(r=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --show-toplevel 2>/dev/null) && [ -f \"$r/.claude/hooks/<x>.py\" ] && printf %s \"$r\" || printf %s \"$CLAUDE_PROJECT_DIR\")/.claude/hooks/<x>.py\"。这样仍是 python3 \"<前缀>/.claude/hooks/<x>.py\" 形态，D2 的身份正则照样能识别；并在 test_hook_launch_root 加一条「装在 git 子目录」的用例。(2) 或者在 install.sh 里检查 TARGET 是否等于 git toplevel，不等就醒目告警或拒装，README 写明只支持装在仓库根。"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "install.sh",
+      "line": 354,
+      "summary": "归一的身份是（事件, 脚本, 参数），不看 matcher。用户如果有意把模板脚本挂在同一事件的另一个 matcher 上，而命令用的是旧写法（例如 PreToolUse 下 matcher=\"NotebookEdit\" 的 legacy intent-gate），这条会被直接删掉。补入阶段只按模板 matcher 补回，用户的这个 matcher 注册就悄悄没了，输出也只显示一个 merged。这与 README 说的「保留（用户数据）」边界不一致。",
+      "fix": "删除前判断：被删 hook 所在条目的 matcher 和模板同身份条目的 matcher 不同时，改为原地把 command 换成模板命令（保留用户的 matcher），而不是删除；matcher 相同才删除。另外让 Python 段把被归一的命令数随 status 一起输出，install.sh 打一行 log_upd 说明删了几条变体注册。"
+    },
+    {
+      "severity": "LOW",
+      "file": "install.sh",
+      "line": 354,
+      "summary": "README 写的是「同一模板脚本加参数……只保留模板当前写法一条」，但实现只删命令串不等于模板命令的变体。同一事件下如果已有两条完全等于模板命令的注册（例如一条和用户 hook 合在同一条目里，另一条单独成条目；key() 按整条目的命令元组去重，挡不住这种情况），升级后两条都会保留，与文档承诺的「一条」不符。",
+      "fix": "在同一事件内对等于模板命令的 hook 只保留第一次出现的那条，后面的按同样的删空条目规则处理；或者把 README 的措辞改为「删除非模板写法的变体」。"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "template/.claude/hooks/intent-reminder.py",
+      "line": 34,
+      "summary": "现在只检查 git 仓库根下有没有 openspec/，不再检查起点目录本身。如果 intent-driven 装在 git 仓库的子目录里（monorepo 子项目，或 openspec/ 只在子目录的情况，比如本仓库的 template/），CLAUDE_PROJECT_DIR 指向该子目录时：改动前起点下有 openspec/，会正常输出提示；改动后根被提到仓库根，根下没有 openspec/，就不再输出。这是静默退化，提示丢了也没有任何报错。design D3 只写了先定根、失败才回退起点，没讨论嵌套安装是否支持（需进一步确认）。",
+      "fix": "判断时起点和 git 根都查，任一处有 openspec/ 就输出，例如 `if not any(os.path.isdir(os.path.join(d, 'openspec')) for d in (start, root)): return`。另外补一条测试：git 仓库根没有 openspec/、子目录有，从子目录运行时仍要输出提示。如果嵌套安装明确不支持，就在 design D3 写明。"
+    },
+    {
+      "severity": "LOW",
+      "file": "template/.claude/hooks/intent-reminder.py",
+      "line": 28,
+      "summary": "调用 git 的 subprocess.run 没设 timeout。这个 hook 每次用户提交消息都会跑，git 遇到异常卡住（如网络文件系统或 fsmonitor 挂起）时会一直阻塞，直到 Claude Code 自己的 hook 超时，这期间提示也就丢了。",
+      "fix": "加上 `timeout=5` 之类的短超时，并在 except 里同时捕获 `subprocess.TimeoutExpired`（它不是 OSError 的子类），超时就回退到起点。"
+    },
+    {
+      "severity": "LOW",
+      "file": "tests/test_intent_reminder_root.py",
+      "line": 19,
+      "summary": "切片注意事项要求 git 不存在（FileNotFoundError）时也回退到起点、不抛异常，但测试没覆盖这条路径。另外第二个场景用的 plain 目录本身没有 openspec/，验证不出「定根失败、回退起点后仍能找到起点下的 openspec/」。",
+      "fix": "再加一个用例：非 git 目录里放一个 openspec/，断言能输出 [intent-driven]，以此覆盖回退起点的路径。可选再加一个用例：把 PATH 设成不含 git，断言退出码为 0。"
+    },
+    {
+      "severity": "LOW",
+      "file": "template/.claude/hooks/memory-lint.py",
+      "line": 35,
+      "summary": "INDEX_BUDGET 行尾注释写的是「afa 12-05 下沉二级索引后 13.0 KB」：日期没写年份，而且引用的是某个下游项目的私有简称。这个文件是模板，会分发到其他项目，读者既无从知道 afa 指什么，也分不清是哪一年。旧注释「amc-afa 24KB」也有同样问题，所以这是沿用旧写法，不影响功能。",
+      "fix": "把日期写全（2026-12-05），或者改成不依赖具体项目的说法，例如「实测最大下游项目下沉后约 13 KB」，具体依据留在 proposal/design 里引用即可。"
+    }
+  ],
+  "fix": null,
+  "waves": [
+    {
+      "wave": 1,
+      "ok": true,
+      "failed": [],
+      "tests": {
+        "mode": "impacted",
+        "why": null,
+        "rerun_tests": 194,
+        "est_sec": 112.6,
+        "sec": 106.2,
+        "budget_sec": 120
+      },
+      "fix": null
+    }
+  ]
+}
