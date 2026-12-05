@@ -32,7 +32,7 @@ import sys
 # 按 CLAUDE.md 行长标准压缩等同于摘除防护（design D2）。
 LINE_WARN = 400           # 覆盖实测 top 3%
 LINE_ERR = 700            # 当前零触发，纯防未来失控
-INDEX_BUDGET = 28 * 1024  # 常驻索引总量；amc-afa 24KB 是唯一接近者
+INDEX_BUDGET = 16 * 1024  # 常驻索引总量；每会话开局必付，与 §12 子项目同档；afa 12-05 下沉二级索引后 13.0 KB
 
 INDEX_NAME = "MEMORY.md"
 # 二级索引靠命名约定识别，不靠「文件内含条目清单」—— 后者会把普通正文里的
