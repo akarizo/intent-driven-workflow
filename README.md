@@ -132,7 +132,7 @@ curl -fsSL https://raw.githubusercontent.com/akarizo/intent-driven-workflow/main
 `--upgrade` 的边界很清楚：
 
 - **刷新（库自有）**：`.claude/commands/`、`.claude/skills/`、`openspec/schemas/`，并刷新 CLAUDE.md 的 `intent-driven` marker 段。
-- **保留（用户数据）**：`openspec/changes`、`openspec/specs`、`openspec/adr/*.md`、`openspec/superpower`、`openspec/config.yaml`、ADR 风格 `preferences.md`、`.claude/settings.json`（只补模板里你缺失的顶层键，hooks 按命令去重合并）、以及 CLAUDE.md marker 段以外的正文。
+- **保留（用户数据）**：`openspec/changes`、`openspec/specs`、`openspec/adr/*.md`、`openspec/superpower`、`openspec/config.yaml`、ADR 风格 `preferences.md`、`.claude/settings.json`（只补模板里你缺失的顶层键；hooks 按命令补入并归一：同一事件下，同一模板脚本加参数的 `python3 "<前缀>/.claude/hooks/<脚本>.py"` 注册只保留模板当前写法一条，其他形态的命令原样保留）、以及 CLAUDE.md marker 段以外的正文。
 - **一次性迁移**：把旧版散落在项目根的 `adr/*.md` 自动搬进 `openspec/adr/` 并删空根 `adr/`（同名冲突会跳过并提示人工核对）。
 - **只提示、不代删**：与本库开发工件同名的 `openspec/changes/*`、`openspec/adr/*`（多半是旧版安装器误拷）会被列出，由你确认后手动删除。
 - **选测声明（新装与升级都做）**：安装器调用模板自带的 `slice-gate.py scope-seed`——已有 `openspec/gate-scope.json` 保留并打印；没有历史 change 或历史 `gate.test` 全是可识别的普通测试命令 → 种 `{"builtin": true}`；否则不种，醒目提示本仓库自带选测、须实现只算范围的命令并写 `{"cmd": ...}`（在此之前新 change 的 lint 判「未声明选测范围」）；没有 python3 只打印手动声明指引。
