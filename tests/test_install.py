@@ -405,11 +405,17 @@ def test_upgrade_lists_suspected_dev_artifacts(tmp_path):
 # ---------------------------------------------------------------- 本仓新增 · scenario: installer-edition#help-names-workflow-repo / upgrade-reregisters-v2-hooks / upgrade-warns-enabled-flight-plugin / upgrade-lists-mod-leftovers
 
 
-V2_HOOKS = (
-    'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/takeoff-gate.py"',
-    'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/slice-gate.py" checkpoint',
-    'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-gate.py"',
-)
+def _v2_hooks():
+    """从模板 hooks.json 读出 takeoff-gate、slice-gate.py checkpoint、stop-gate 三条命令（不钉死写法）。"""
+    hooks = json.loads((ROOT / "template" / ".claude" / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+    cmds = {h["command"] for es in hooks.values() for e in es for h in e.get("hooks") or []}
+    picked = tuple(sorted(c for c in cmds if re.search(
+        r'/\.claude/hooks/(takeoff-gate\.py"$|slice-gate\.py" checkpoint$|stop-gate\.py"$)', c)))
+    assert len(picked) == 3, picked
+    return picked
+
+
+V2_HOOKS = _v2_hooks()
 UNINSTALL = "claude plugin uninstall flight@intent-driven -s project"
 MARKET_REMOVE = "claude plugin marketplace remove intent-driven --scope project"
 
@@ -626,7 +632,6 @@ def _hr_installed(tmp_path):
     return target, target / ".claude" / "settings.json"
 
 
-@pytest.mark.xfail(strict=True, reason="S1 未实现")
 def test_upgrade_replaces_legacy_hook_commands(tmp_path):
     # Given: 已安装的目标仓库，其 `settings.json` 里每条模板 hook 都是旧写法 `python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/<脚本>.py"[ 参数]`
     target, settings = _hr_installed(tmp_path)
@@ -654,7 +659,6 @@ def test_upgrade_replaces_legacy_hook_commands(tmp_path):
             assert got.count(c) == 1, (event, c, got)
 
 
-@pytest.mark.xfail(strict=True, reason="S1 未实现")
 def test_upgrade_collapses_variant_registrations(tmp_path):
     # Given: 已安装的目标仓库，其 `settings.json` 每个模板 hook 在同一事件下另有两条变体注册：旧写法一条、无回退的 git toplevel 写法一条；另有两条用户自定义注册：`python3 "$CLAUDE_PROJECT_DIR/scripts/my-hook.py"`，以及用 `sh -c` 包装、调用 `.claude/hooks/intent-gate.py` 的命令
     target, settings = _hr_installed(tmp_path)

@@ -1,10 +1,8 @@
-"""hook-launch-root 的 scenario 骨架（strict xfail；切片 S1 实现后去掉标记即解锁）。"""
+"""hook-launch-root：模板 hook 命令按 git toplevel 定位脚本，非 git 目录回退 CLAUDE_PROJECT_DIR。"""
 import json
 import os
 import re
 import subprocess
-
-import pytest
 
 from conftest import ROOT
 
@@ -42,7 +40,6 @@ def _under(path, base):
     return os.path.realpath(path).startswith(os.path.realpath(str(base)) + os.sep)
 
 
-@pytest.mark.xfail(strict=True, reason="S1 未实现")
 def test_subdir_launch_resolves_repo_root_scripts(tmp_path):
     # Given: 一个 git 仓库，根目录的 `.claude/hooks/` 下有模板 `hooks.json` 引用的全部脚本，会话在子目录 `sub/` 启动（`CLAUDE_PROJECT_DIR` 指向 `sub/`）
     cmds = _template_commands()
