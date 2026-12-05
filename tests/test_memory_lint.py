@@ -62,7 +62,7 @@ def test_模块可被加载():
     # Then: 加载成功且暴露三个阈值常量
     assert ml.LINE_WARN == 400
     assert ml.LINE_ERR == 700
-    assert ml.INDEX_BUDGET == 28 * 1024
+    assert ml.INDEX_BUDGET == 16 * 1024
 
 
 # ---------------------------------------------------------------- 组 2 目录推导
@@ -303,7 +303,7 @@ def test_行长按UTF8字节而非字符计(mem):
 
 
 def test_常驻索引总量超线报warn(mem):
-    # Given: 一级索引自身就超过 28 KB
+    # Given: 一级索引自身就超过 16 KB
     filler = "- [t](e.md) — " + "x" * 300
     index(mem, *([filler] * 100))
     write(mem, "e.md", "内容")
@@ -320,9 +320,9 @@ def test_常驻索引总量超线报warn(mem):
 def test_二级索引不计入常驻总量(mem):
     # Given: MEMORY.md 自身在预算内，但加上二级索引就会超线
     filler = "- [t](e.md) — " + "x" * 300
-    index(mem, *([filler] * 60))                       # ~19 KB，在 28 KB 内
+    index(mem, *([filler] * 40))                       # ~12.7 KB，在 16 KB 内
     (mem / "index-big.md").write_text(
-        "\n".join([filler] * 60), encoding="utf-8")    # 再 ~19 KB
+        "\n".join([filler] * 40), encoding="utf-8")    # 再 ~12.7 KB
     write(mem, "e.md", "内容")
     assert (mem / "MEMORY.md").stat().st_size < ml.INDEX_BUDGET
     assert ((mem / "MEMORY.md").stat().st_size
@@ -431,11 +431,13 @@ def test_main三种入参(mem, monkeypatch, capsys):
     write(mem, "known.md", "内容")
     write(mem, "orphan.md", "内容")
     monkeypatch.setattr(ml, "memory_dir_for", lambda root: mem)
-    # When/Then: 无参与 --all 都走全量，有 ERROR 返回 2
+    # When: 无参与 --all 都走全量
+    # Then: 有 ERROR 返回 2
     assert ml.main([]) == 2
     assert ml.main(["--all"]) == 2
     capsys.readouterr()
-    # When/Then: --hook 且目标不在 memory 内 → 静默 0
+    # When: --hook 且目标不在 memory 内
+    # Then: 静默返回 0
     feed(monkeypatch, {"tool_input": {"file_path": "/tmp/other.py"}})
     assert ml.main(["--hook"]) == 0
 
@@ -454,7 +456,6 @@ def _index_of_size(mem, size):
     return (mem / "MEMORY.md").stat().st_size
 
 
-@pytest.mark.xfail(strict=True, reason="S3 未实现")
 def test_resident_index_warns_over_16kb(mem):
     # Given: 一级索引 `MEMORY.md` 的字节数为 16 KB 加 1 字节
     write(mem, "e.md", "内容")
@@ -469,7 +470,6 @@ def test_resident_index_warns_over_16kb(mem):
     assert [w for w in warns if "常驻索引" in w] == [], warns
 
 
-@pytest.mark.xfail(strict=True, reason="S3 未实现")
 def test_standard_table_matches_lint_budget():
     import re
     # Given: `template/.claude/claudemd-standard.md` §12 预算表
