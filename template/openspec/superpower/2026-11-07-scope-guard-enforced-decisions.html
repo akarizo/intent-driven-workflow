@@ -164,7 +164,7 @@
   <tr><td>升级：有认不出的 gate.test，例如 afa 的 <code>bash openspec/changes/…/verify/full_suite.sh</code></td><td><span class="tag bad">不种</span></td><td>不种，安装摘要醒目提示：本仓库自带选测，须接入 cmd 提供方。之后按 Q2 的规则处理</td></tr>
   <tr><td>已有 <code>gate-scope.json</code></td><td>不动</td><td>不动（用户数据），只校验形状并打印出来</td></tr>
 </table>
-<p class="note">约束：安装器不能交互（ADR <code>DRAFT-installer-versioned-with-template</code> 决策 2：stdin 接 /dev/null，新增参数只能是可选的），所以只能自动判定加打印。判定依据是仓库自己的 <code>slices.json</code> 历史，不靠猜。</p>
+<p class="note">约束：安装器不能交互（ADR <code>0007-installer-versioned-with-template</code> 决策 2：stdin 接 /dev/null，新增参数只能是可选的），所以只能自动判定加打印。判定依据是仓库自己的 <code>slices.json</code> 历史，不靠猜。</p>
 
 <h2 id="s7">7 · afa 怎么办（升级场景的真实样本）</h2>
 <ul>
@@ -257,7 +257,7 @@
   <tr><td>S3</td><td>运行期守卫：baseline / final 开跑前复核；final 前和 approve 提交比对理由</td><td>S1、S2</td><td>未表态全选 → 不跑 gate.test（用会写标记文件的假 gate.test 证明没跑）；已表态 → 照跑；批准后改理由 → 红</td></tr>
   <tr><td>S4</td><td>安装器和文档：新装种 builtin；升级判定并补种或提示；摘要打印声明；propose / apply 命令与同名 skill 同步改；README；两份 ADR（部分 supersede 现行决策）</td><td>S1</td><td>新装 → <code>{"builtin": true}</code>；升级 + 可识别 gate.test → 补种；升级 + 包装脚本 gate.test → 不种并提示；已有声明 → 不动；pipe 模式透传同样行为</td></tr>
 </table>
-<p><b>要 supersede 的 ADR 决策（ADR 不可改，只能 supersede）：</b><code>DRAFT-repo-selector-reports-scope-at-plan-time</code> 的决策 1（可选 → 必有）、2（环境变量）、3（时机加 baseline / final）、5（未声明的处理）、7（理由以 approve 提交为准）；<code>DRAFT-final-incremental-by-dependency-anchor</code> 决策 4 中「依赖图没见过的非 Python 文件」一条（扣掉工作流路径，并上 shell 闭包）。</p>
+<p><b>要 supersede 的 ADR 决策（ADR 不可改，只能 supersede）：</b><code>0016-repo-selector-reports-scope-at-plan-time</code> 的决策 1（可选 → 必有）、2（环境变量）、3（时机加 baseline / final）、5（未声明的处理）、7（理由以 approve 提交为准）；<code>0014-final-incremental-by-dependency-anchor</code> 决策 4 中「依赖图没见过的非 Python 文件」一条（扣掉工作流路径，并上 shell 闭包）。</p>
 <p><b>收口必过：</b><code>python3 -m pytest -q tests</code> 全绿；<code>cd template &amp;&amp; openspec schema validate intent-driven</code> 绿；<code>.claude/hooks/*.py</code> 能 compileall；独立评审的 CRITICAL / HIGH 闭环；打印飞行记录。</p>
 
 <h3>批准后的步骤</h3>

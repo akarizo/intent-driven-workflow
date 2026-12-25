@@ -9,7 +9,7 @@ change `goal-authorized-takeoff` 首轮起飞时，会话的工作目录是主�
 
 补救：`EnterWorktree(path=.worktrees/goal-authorized-takeoff)` 后重新起飞，第二轮两片都绿。
 
-证据：`template/openspec/changes/goal-authorized-takeoff/timeline.md` 的 `01:15:34Z final red` / `01:15:37Z apply-done blocked=2`。
+证据：`template/openspec/changes/archive/2026-12-25-goal-authorized-takeoff/timeline.md` 的 `01:15:34Z final red` / `01:15:37Z apply-done blocked=2`。
 
 ## 附带发现
 

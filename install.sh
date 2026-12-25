@@ -615,10 +615,18 @@ if [[ ${#mod_found[@]} -gt 0 ]]; then
   done
 fi
 
-# 疑似旧版安装器误拷的本库开发工件：按名字匹配，只列出、提示可手动删除，不替用户删
+# 疑似旧版安装器误拷的本库开发工件：按名字匹配，只列出、提示可手动删除，不替用户删。
+# 旧版拷走时 change 还没归档、ADR 还没定号，所以归档目录去掉日期前缀、ADR 号换回 DRAFT 再比；
+# changes/archive 本身不比：用户自己的归档也在这个目录里
 suspect_found=()
-for src in "$TEMPLATE_SRC"/openspec/changes/* "$TEMPLATE_SRC"/openspec/adr/*; do
-  rel="openspec/${src#"$TEMPLATE_SRC"/openspec/}"
+for src in "$TEMPLATE_SRC"/openspec/changes/* "$TEMPLATE_SRC"/openspec/changes/archive/* "$TEMPLATE_SRC"/openspec/adr/*; do
+  rel="${src#"$TEMPLATE_SRC"/openspec/}"
+  case "$rel" in
+    changes/archive) continue ;;
+    changes/archive/*) rel="changes/${rel#changes/archive/????-??-??-}" ;;
+    adr/[0-9][0-9][0-9][0-9]-*) rel="adr/DRAFT-${rel#adr/????-}" ;;
+  esac
+  rel="openspec/$rel"
   if [[ -e "$TARGET/$rel" ]]; then suspect_found+=("$rel"); fi
 done
 if [[ ${#suspect_found[@]} -gt 0 ]]; then

@@ -9,7 +9,7 @@ change `post-ship-hygiene` 的 S2 要把命令计数从 16 改成 17，但旧测
 
 S2 记 blocked，final 停在 scenario 17/22。补救做法：修正计划（`af06811`）→ 重渲染 → 人类重新批准 → 单独重派 S2。整个过程多花了约 2 小时，还多了一次人类批准。
 
-证据：`template/openspec/changes/post-ship-hygiene/review-findings.json` 的 `blocked[S2]`（resolution 记了两次红）；`timeline.md` 的 `final red` / `apply-done blocked=1`。
+证据：`template/openspec/changes/archive/2026-12-25-post-ship-hygiene/review-findings.json` 的 `blocked[S2]`（resolution 记了两次红）；`timeline.md` 的 `final red` / `apply-done blocked=1`。
 
 同类前例：`submodule-aware-flight` 的 S3 因 deps 漏写而 blocked（auto-memory `self-hosting-slice-deps`）。两例都是计划写错，门禁要到执行时才发现。
 
@@ -27,7 +27,7 @@ S2 记 blocked，final 停在 scenario 17/22。补救做法：修正计划（`af
 
 S3 给 final 输出加 `lock` 键，但 `tests/test_gate_checks_baseline.py:280` 用 `set(out) <= {…}` 钉死了 final 输出键集合；该文件只在 S3 verify、不在 owns → 首轮 G1 红、重派 G1 + G6 红，S3 blocked，S5 / S6 随之跳过。补救同上：补 owns（`30a0c51`）→ 重渲染 → 人类重批 → 单独补飞 S3 / S5 / S6。
 
-证据：`template/openspec/changes/machine-test-lock/timeline.md` 的首飞 `final red` 与第二次 `approve`；首飞工作流 `wf_c4c88960-c82` 的 `blocked[S3]`。
+证据：`template/openspec/changes/archive/2026-12-25-machine-test-lock/timeline.md` 的首飞 `final red` 与第二次 `approve`；首飞工作流 `wf_c4c88960-c82` 的 `blocked[S3]`。
 
 对防线的补充：上面「字面量引用 owns 路径」的规则拦不住这一例——测试经 `run_hook("slice-gate", …)` 按 hook 名调用，且钉的是输出 JSON 键而非文档措辞。lint 规则还应匹配：① `run_hook("<owns 里 hook 的文件名去后缀>")`；② 本片 spec / 切片包声明新增输出键时，verify 里含 `set(out) <=` / `set(out) ==` 的测试。
 

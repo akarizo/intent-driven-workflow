@@ -8,7 +8,9 @@
 - Date: YYYY-MM-DD
 <!-- Supersedes: ADR-XXXX  (the prior ADR's REAL number, which already lives on
      main and is stable; only THIS ADR's own number is deferred to merge.
-     Include this line only if this ADR replaces a prior in-force ADR; omit otherwise) -->
+     Include this line only if this ADR replaces a prior in-force ADR; omit otherwise.
+     Replacing only some of its decisions? Say which, and the rest stays in force:
+     Supersedes: ADR-XXXX (partial: decision N)) -->
 
 ## Context
 

@@ -85,7 +85,7 @@
     <li><code>slice-gate.py:3967</code>：锚点按 <code>tiers_key</code> 过滤，而 <code>tiers_key</code> 是整个分层文件的 blob 哈希（<code>:3982</code>），文件里改任何一个字节，所有锚点都失效；</li>
     <li><code>slice-gate.py:3977</code>：<code>GLOBAL_FILES</code> 含 <code>test-tiers.json</code>，即使有可用锚点，Δ 里出现它也全量。</li>
   </ul>
-  <p>这条行为是在役 ADR <code>DRAFT-final-incremental-by-dependency-anchor</code> 决策 4 明文规定的（「全局文件（…、分层文件）变动 → 全量」）。ADR 不可改，本 change 会另起一份新 ADR，<b>只 supersede 决策 4 里「分层文件」这一项</b>。</p>
+  <p>这条行为是在役 ADR <code>0014-final-incremental-by-dependency-anchor</code> 决策 4 明文规定的（「全局文件（…、分层文件）变动 → 全量」）。ADR 不可改，本 change 会另起一份新 ADR，<b>只 supersede 决策 4 里「分层文件」这一项</b>。</p>
 
   <h2>3. 目标形态</h2>
   <h3>A：<code>test-tiers.json</code> 拆成三块参与增量判定（简写形态）</h3>
