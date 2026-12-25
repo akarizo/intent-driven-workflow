@@ -321,9 +321,9 @@ def _files_under(root):
 
 
 def _dev_artifact_names():
-    """本仓自己的开发工件各取一个名字：template/openspec/changes 下的 change 目录、adr 下的 DRAFT ADR。"""
-    change = sorted(p.name for p in (TEMPLATE_OPENSPEC / "changes").iterdir() if p.is_dir())[0]
-    adr = sorted(p.name for p in (TEMPLATE_OPENSPEC / "adr").glob("DRAFT-*.md"))[0]
+    """本仓自己的开发工件各取一个名字，按旧版安装器拷走时的样子：归档目录去掉日期前缀，已定号的 ADR 换回 DRAFT。"""
+    change = sorted(p.name[len("YYYY-MM-DD-"):] for p in (TEMPLATE_OPENSPEC / "changes" / "archive").iterdir())[0]
+    adr = "DRAFT-" + sorted(p.name for p in (TEMPLATE_OPENSPEC / "adr").glob("[0-9]*.md"))[0][len("NNNN-"):]
     return change, adr
 
 
@@ -379,7 +379,7 @@ def test_upgrade_keeps_user_seed_edits(tmp_path):
 
 
 def test_upgrade_lists_suspected_dev_artifacts(tmp_path):
-    # Given: 已装项目里有与模板 change 目录同名的目录、与模板 DRAFT ADR 同名的文件（模拟旧版安装器误拷），另有用户自己的 my-change
+    # Given: 已装项目里有旧版安装器误拷的本库 change 目录（当时未归档）与 DRAFT ADR（当时未定号），另有用户自己的 my-change
     change, adr = _dev_artifact_names()
     target = tmp_path / "proj"
     first, _ = run_install_stubbed(tmp_path, target, claude=False)
@@ -400,6 +400,23 @@ def test_upgrade_lists_suspected_dev_artifacts(tmp_path):
     assert "openspec/changes/%s" % change in hint and "openspec/adr/%s" % adr in hint, hint
     assert "my-change" not in hint, hint
     assert all(f.exists() for f in planted)
+
+
+def test_upgrade_does_not_suspect_users_own_archive(tmp_path):
+    # Given: 已装项目里只有用户自己的东西：归档过的 change 与定过号的 ADR
+    target = tmp_path / "proj"
+    first, _ = run_install_stubbed(tmp_path, target, claude=False)
+    assert first.returncode == 0, first.stderr
+    for f in (target / "openspec" / "changes" / "archive" / "2026-01-01-mine" / "proposal.md", target / "openspec" / "adr" / "0001-mine.md"):
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("# mine\n", encoding="utf-8")
+
+    # When: 运行 install.sh --upgrade <项目>
+    p, _ = run_install_stubbed(tmp_path, target, "--upgrade", claude=False)
+
+    # Then: 以 0 退出；不把 openspec/changes/archive 说成误拷
+    assert p.returncode == 0, p.stderr
+    assert SUSPECT_HINT not in p.stdout, p.stdout
 
 
 # ---------------------------------------------------------------- 本仓新增 · scenario: installer-edition#help-names-workflow-repo / upgrade-reregisters-v2-hooks / upgrade-warns-enabled-flight-plugin / upgrade-lists-mod-leftovers

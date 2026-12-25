@@ -4,7 +4,7 @@
 
 change `slice-resume-deterministic` 的 S5 给根 `CLAUDE.md` 铁律 6 加了「切片临时 worktree 回收」例外，单行从 379B 涨到 534B，超过 `claudemd-lint.py` 的 400B ERROR 线。S5 门禁、final 全绿（`gate.lint` 只是 `compileall`），直到 `/pr-ship` step 2 的 CLAUDE.md 检查才拦下，飞行停在 PR 之前，需要人工改写（`23cb00a` 拆出「命令即授权」子条）。
 
-证据：`template/openspec/changes/slice-resume-deterministic/gate-report.md` S5 行 ok；`23cb00a`。
+证据：`template/openspec/changes/archive/2026-12-25-slice-resume-deterministic/gate-report.md` S5 行 ok；`23cb00a`。
 
 ## 防线（Q4 ✓：可机械判定）
 
