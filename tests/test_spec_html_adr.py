@@ -62,6 +62,22 @@ SCHEMA_DIR = pathlib.Path(__file__).resolve().parent.parent / "template" / "open
     ("ADR-0001-a（原决策仅适用于单仓，整份取代）", {"0001"}),            # 说明里有「仅」但不是部分取代
     ("0001-a（只取代上述一项（见 D2），其余在役）、0002-b", {"0002"}),   # 说明里还套着括号
     ("ADR-0001 (decision 4 only; rest in force)", set()),
+    # 写法偏离：认不出就留在役（多列一份看得见，漏列一份看不见）
+    ("0001-a（仅「阈值不可配置」一项）", set()),
+    ("ADR-0001（只取代决策 4）。", set()),
+    ("ADR-0001 (partial: decision 4) and ADR-0002", {"0002"}),
+    ("`0001-a`（只取代决策 4）", set()),
+    ("[ADR-0001](0001-a.md)（只取代决策 4）", set()),
+    ("0001-a（只取代 D2（见上），另一项早已由 0002-b 取代）", set()),
+    ("0001-a（见 D2（上文），只取代这一项）", set()),
+    ("ADR-0001: decision 4 only", set()),
+    ("ADR-0001 partially", set()),
+    ("0001-a（不是整份取代：只换决策 2）", set()),
+    # 整份取代：没有说明，或说明里写明
+    ("`0001-a.md`、[ADR-0002](0002-b.md)。", {"0001", "0002"}),
+    ("0001-a 和 0002-b", {"0001", "0002"}),
+    ("ADR-0001（整份取代，含部署部分）", {"0001"}),
+    ("ADR-0001 (read-only mode dropped; fully replaced)", {"0001"}),
 ])
 def test_supersedes_is_judged_per_adr(tmp_path, supersedes, gone):
     # Given: 0001、0002 两份在役 ADR，0003 的 Supersedes 行按参数写

@@ -36,10 +36,9 @@ MERMAID_RE = re.compile(r"```mermaid\n(.*?)```", re.S)
 DECISION_RISK_RE = re.compile(r"decision|risk|trade", re.I)
 ADR_STATUS_RE = re.compile(r"(?m)^(?:- )?Status:\s*(.+)$")
 ADR_SUPERSEDES_RE = re.compile(r"(?m)^(?:- )?Supersedes:\s*(.+)$")
-# Supersedes 行里的一项 = 编号 + 紧跟的括号说明；说明里顺带提到的其他编号不算被取代
-ADR_REF_RE = re.compile(r"(?:ADR-)?(\d{4})[\w-]*\s*(?:[（(](.*?)[）)](?=\s*(?:[,，、;；]|$)))?")
-# 说明写了这些 = 只取代一部分，被取代的那份其余条款仍在役
-ADR_PARTIAL_RE = re.compile(r"部分|只取代|仅决策|\bpartial\b|\bonly\b", re.I)
+# Supersedes 行里的一项：编号，后面至多跟括号说明（已收成 \0序号\0）
+ADR_ITEM_RE = re.compile(r"\s*(?:ADR-)?(\d{4})(?:-[\w.-]*)?\s*((?:\0\d+\0\s*)*)[。.\s]*", re.I)
+ADR_FULL_RE = re.compile(r"(?<![不非是未有])整份|(?<!not )\bfully\b", re.I)
 ADR_TITLE_RE = re.compile(r"(?m)^#\s+(.+)$")
 
 BLOCK_NAMES = (
@@ -317,6 +316,29 @@ def project_root(change_dir):
     return os.path.dirname(os.path.dirname(os.path.dirname(d)))
 
 
+def superseded_numbers(line):
+    """Supersedes 行里被整份取代的编号：没有说明，或说明写明整份取代。
+    认不出的写法一律留在役——多列一份看得见，漏列一份看不见。"""
+    notes = []
+
+    def hide(m):
+        notes.append(m.group(1))
+        return "\0%d\0" % (len(notes) - 1)
+
+    line = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line.replace("`", ""))
+    before = None
+    while before != line:  # 括号从里往外收起，说明里提到的编号就不会被当成一项
+        before, line = line, re.sub(r"[（(]([^（()）]*)[）)]", hide, line)
+    found = set()
+    for item in re.split(r"[,，、;；]|\s(?:and|和|与|及)\s", line):
+        m = ADR_ITEM_RE.fullmatch(item)
+        if m:
+            note = " ".join(notes[int(i)] for i in re.findall(r"\0(\d+)\0", m.group(2)))
+            if not note or ADR_FULL_RE.search(note):
+                found.add(m.group(1))
+    return found
+
+
 def scan_adrs(change_dir):
     adr_dir = os.path.join(project_root(change_dir), "openspec", "adr")
     if not os.path.isdir(adr_dir):
@@ -330,7 +352,7 @@ def scan_adrs(change_dir):
         status = status_m.group(1).strip() if status_m else "unknown"
         sup_m = ADR_SUPERSEDES_RE.search(text)
         if sup_m:
-            superseded.update(n for n, note in ADR_REF_RE.findall(sup_m.group(1)) if not ADR_PARTIAL_RE.search(note))
+            superseded |= superseded_numbers(sup_m.group(1))
         title_m = ADR_TITLE_RE.search(text)
         title = title_m.group(1).strip() if title_m else fname
         num_m = re.match(r"(DRAFT|\d{4})", fname)
