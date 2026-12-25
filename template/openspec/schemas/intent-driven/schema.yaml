@@ -154,7 +154,9 @@ artifacts:
 
       Before writing, list every file in <repo>/openspec/adr/. Build the supersession
       graph from each ADR's Supersedes field - an ADR is no longer in force if
-      a later ADR's Supersedes points at it. Only the currently-in-force ADRs
+      a later ADR's Supersedes points at it. A partial note, written as
+      `Supersedes: ADR-NNNN (partial: <which decisions>)`, replaces only those
+      decisions; the rest stays in force. Only the currently-in-force ADRs
       (accepted, not superseded) constrain this design. Older superseded ADRs
       are historical context only and MUST NOT be treated as live commitments.
       New design choices MUST be coherent with the in-force set. If a current

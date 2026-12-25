@@ -1,4 +1,8 @@
 """审批页的 ADR 段：定号后列出在役 ADR；整份被取代的不列，只被部分取代的照列。"""
+import pathlib
+import re
+
+import pytest
 from conftest import write
 from test_spec_html import artifacts, render
 
@@ -48,3 +52,48 @@ def test_partly_superseded_adr_stays_in_force(tmp_path):
     # Then: 三份都仍列为在役
     assert p.returncode == 0, p.stderr
     assert all(n in block for n in ("0001-base.md", "0002-one.md", "0003-two.md")), block
+
+
+SCHEMA_DIR = pathlib.Path(__file__).resolve().parent.parent / "template" / "openspec" / "schemas" / "intent-driven"
+
+
+@pytest.mark.parametrize("supersedes, gone", [
+    ("ADR-0001-a, ADR-0002-b（仅决策 2）", {"0001"}),                  # 一行两份：各看各的说明
+    ("ADR-0001-a（原决策仅适用于单仓，整份取代）", {"0001"}),            # 说明里有「仅」但不是部分取代
+    ("0001-a（只取代上述一项（见 D2），其余在役）、0002-b", {"0002"}),   # 说明里还套着括号
+    ("ADR-0001 (decision 4 only; rest in force)", set()),
+])
+def test_supersedes_is_judged_per_adr(tmp_path, supersedes, gone):
+    # Given: 0001、0002 两份在役 ADR，0003 的 Supersedes 行按参数写
+    _adr(tmp_path, "0001-a", "accepted")
+    _adr(tmp_path, "0002-b", "accepted")
+    _adr(tmp_path, "0003-c", "accepted", supersedes)
+    change = artifacts(tmp_path / "openspec" / "changes" / "add-export")
+    out = tmp_path / "spec.html"
+
+    # When: 渲染 spec.html
+    p = render(change, out)
+    block = _adr_block(out.read_text(encoding="utf-8"))
+
+    # Then: 只有整份被取代的那几份不在列
+    assert p.returncode == 0, p.stderr
+    assert {n for n, f in (("0001", "0001-a.md"), ("0002", "0002-b.md")) if f not in block} == gone, block
+    assert "0003-c.md" in block, block
+
+
+@pytest.mark.parametrize("doc", ["schema.yaml", "templates/adr.md"])
+def test_documented_partial_form_is_recognised(tmp_path, doc):
+    # Given: 规则文档里写明的「部分取代」写法，把占位编号换成 0001
+    form = re.search(r"Supersedes: (ADR-[NX]{4} \(partial: [^)]+\))", (SCHEMA_DIR / doc).read_text(encoding="utf-8"))
+    assert form, doc
+    _adr(tmp_path, "0001-a", "accepted")
+    _adr(tmp_path, "0002-b", "accepted", re.sub(r"[NX]{4}", "0001", form.group(1)))
+    change = artifacts(tmp_path / "openspec" / "changes" / "add-export")
+    out = tmp_path / "spec.html"
+
+    # When: 渲染 spec.html
+    p = render(change, out)
+
+    # Then: 0001 仍列为在役
+    assert p.returncode == 0, p.stderr
+    assert "0001-a.md" in _adr_block(out.read_text(encoding="utf-8"))
