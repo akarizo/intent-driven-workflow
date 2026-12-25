@@ -28,7 +28,7 @@
   - 其他情况：照旧硬交接。
 - **apply step 0**（`/opsx-apply` 与 `openspec-apply-change` 同改）：写明 exit 0 的证据也可以来自会话 `/goal`。
 - **铁律 7 与说明文档**：根 `CLAUDE.md`、`template/CLAUDE.md.snippet`、`README.md`、`docs/WORKFLOW_zh.md` 写明「`/goal` 生效 = 人类持续授权，豁免新鲜度」。
-- **新 ADR**：部分取代 `ADR-DRAFT-gate-evidence-not-self-reported` 的决策 4。
+- **新 ADR**：部分取代 `ADR-0005-gate-evidence-not-self-reported` 的决策 4。
 - **不改**：
   - PR review 这道人类审批；
   - 没有 goal 时的新鲜度规则；
@@ -51,7 +51,7 @@
   - `template/.claude/commands/opsx-propose.md`、`template/.claude/skills/openspec-propose/SKILL.md`；
   - `template/.claude/commands/opsx-apply.md`、`template/.claude/skills/openspec-apply-change/SKILL.md`；
   - `CLAUDE.md`、`template/CLAUDE.md.snippet`、`README.md`、`docs/WORKFLOW_zh.md`。
-- **ADR**：新增 `template/openspec/adr/DRAFT-goal-as-standing-takeoff-approval.md`。
+- **ADR**：新增 `template/openspec/adr/0023-goal-as-standing-takeoff-approval.md`。
 - **测试**：新增 `tests/test_goal_takeoff.py`、`tests/test_goal_takeoff_docs.py`。现有 `tests/test_approval_gate.py` 不改，须保持绿。
 - **下游**：afa 等已安装的仓库要跑 `./install.sh --upgrade` 才能拿到新门禁。
 - **外部依赖**：依赖 Claude Code 转录字段，已在 v2.1.319 实测：

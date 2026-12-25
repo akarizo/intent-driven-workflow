@@ -65,7 +65,7 @@
 - 新增 `template/.claude/commands/test-tiers.md`（命令本身即逻辑，无同名 skill，同 `/opsx-mini`、`/pr-ship`）。
 - 文档：`schema.yaml`、`opsx-propose` / `opsx-verify` 命令与同名 skill、`test-driven-development/SKILL.md`、`agents/slice-executor.md`、`README.md`、`install.sh`（命令数提示）、`CLAUDE.md.snippet`。
 - 测试：新增 `tests/test_tiers_plan.py`、`tests/test_tiers_probe.py`、`tests/test_tiers_verdict.py`、`tests/test_tiers_gate.py`、`tests/test_tiers_cli.py`、`tests/test_tiers_docs.py`、`tests/test_tiers_timing.py`；既有测试不改。
-- ADR：新增 `DRAFT-test-tiers-unit-baseline-by-audit-probe`；`DRAFT-test-gate-baseline-diff`、`DRAFT-baseline-reuse-by-content-fingerprint`、`DRAFT-gate-evidence-not-self-reported` 继续有效，不 supersede（关系见 design D12）。
+- ADR：新增 `0013-test-tiers-unit-baseline-by-audit-probe`；`0008-test-gate-baseline-diff`、`0010-baseline-reuse-by-content-fingerprint`、`0005-gate-evidence-not-self-reported` 继续有效，不 supersede（关系见 design D12）。
 - 兼容：没有 `openspec/test-tiers.json` 的仓库，lint / gate / baseline / final / preflight 的行为与输出不变，`plan_sha` 不变，`gate-baseline.json` 不出现 `tiers` / `regions` / `tier_sec` 键。
 - 已知边界：
   - 探针只认 pytest；非 pytest runner 的 G10 / G11 降级为警告；

@@ -13,9 +13,9 @@
 - afa 的 `gate.test` 是每个 change 自带的包装脚本（`bash openspec/changes/<name>/verify/full_suite.sh`），没有分层文件。本仓库是 `python3 -m pytest -q tests`，也没有分层文件。
 
 在役 ADR：
-- `DRAFT-baseline-reuse-by-content-fingerprint`：本 change 旧基线复用；
-- `DRAFT-baseline-reuse-via-dependency-anchor`：锚点；
-- `DRAFT-execution-routing-by-config`：规划期只用主会话或 fork。
+- `0010-baseline-reuse-by-content-fingerprint`：本 change 旧基线复用；
+- `0024-baseline-reuse-via-dependency-anchor`：锚点；
+- `0043-execution-routing-by-config`：规划期只用主会话或 fork。
 
 本 change 只是给这些规则多提供一个候选、多一种派发方式，不改其中任何一条。
 
@@ -154,4 +154,4 @@
 
 ## Open Questions
 
-- 无阻断项。不立新 ADR：工具化归铁律 9（零 token 优先），fork 规则已在 `DRAFT-execution-routing-by-config`，预热不改任何复用规则。
+- 无阻断项。不立新 ADR：工具化归铁律 9（零 token 优先），fork 规则已在 `0043-execution-routing-by-config`，预热不改任何复用规则。

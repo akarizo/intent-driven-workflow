@@ -51,7 +51,7 @@ afa 仓（`ameco-rsr2602/decoder/air-fanst`）正在把 executor 的测试体系
   - 新增带超时、整组结束进程、完整输出落盘的检查运行函数。
 - 文档：`template/openspec/schemas/intent-driven/schema.yaml`（tasks instruction）、`template/.claude/commands/opsx-propose.md` 与 `template/.claude/skills/openspec-propose/SKILL.md`、`template/.claude/commands/opsx-verify.md` 与 `template/.claude/skills/openspec-verify-change/SKILL.md`、`README.md`。
 - 测试：新增 `tests/test_gate_checks_lint.py`、`tests/test_gate_checks_baseline.py`、`tests/test_gate_checks_final.py`、`tests/test_gate_checks_docs.py`；既有测试不改。
-- ADR：新增 `DRAFT-gate-paired-checks-by-exit-code`；`DRAFT-test-gate-baseline-diff`、`DRAFT-baseline-reuse-by-content-fingerprint` 继续有效，不 supersede。
+- ADR：新增 `0012-gate-paired-checks-by-exit-code`；`0008-test-gate-baseline-diff`、`0010-baseline-reuse-by-content-fingerprint` 继续有效，不 supersede。
 - 兼容：没有 `gate.checks`、也没有仓库默认文件时，baseline / final / preflight / lint 的行为与输出不变，`plan_sha` 算法结果不变，`gate-baseline.json` 不出现 `checks` 键；旧基线照常可读。
 - 已知边界：
   - 检查测的往往是仓外状态（如 afa 的数据仓指纹），沿用时看不出仓外变化，与 lint / typecheck 一样用 `--full` 兜底；

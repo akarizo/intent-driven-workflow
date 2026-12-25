@@ -21,7 +21,7 @@
 - **整改稿审批页**（`test-audit.py render`）：模型逐条提去向，脚本校验（去向是否适用、落点是否恰落一层、是否仍在原层）并按去向归到三条轨道，写出带勾选框与导出按钮的单文件 HTML，停下等人类批准。
 - **整改护栏**（`test-audit.py verify`）：命令内的整改做完后，脚本对着 git 改动核对四条——没动被测代码与稿外文件、用例与断言没变（Python 测试文件按语法树比）、分层文件里预算与放行的改动都在稿里、核对不了的文件如实列出。
 - **命令 `/test-audit`**（命令本身即逻辑，无同名 skill）：体检存档 → 起草整改稿 → 渲染审批页并停下 → 按轨道处置 → 复核。slash 命令数从 17 变 18。
-- **整改分三条轨道**（design D6、ADR 草案 `DRAFT-test-remediation-tracks`）：
+- **整改分三条轨道**（design D6、ADR 草案 `0041-test-remediation-tracks`）：
   - **命令内执行**：只搬、只拆、只改分层文件、只删失效放行。沿用 `/test-tiers` 的做法——`/opsx-mini` 留痕、审批页、人类批准，再加护栏脚本；
   - **交人放行**：放行与补上限、期限只能由人类原话经 `test-tiers.py allow-slow` 写入，命令不代写；
   - **转 change**：要改用例实现的（提速、改纯、删用例）不在命令内动手，整理成清单交 `/opsx-propose` 另立 change，走起飞批准与独立评审。
@@ -64,5 +64,5 @@
 - **钉计数的旧测试**：`tests/test_tiers_docs.py`、`tests/test_clean_after_merged_docs.py` 钉着「17 个 slash 命令 / command」，并入文档切片的 owns。
 - **已安装仓库**：升级后门禁行为没有任何变化；多出一个子命令、一个脚本、一条 slash 命令。旧版 hooks 没有 `audit`，命令文档须与 hooks 一起升级（`install.sh --upgrade` 本来就一起刷新）。
 - **在途 change**：`wave-integration-guard`（C4，收口中）同改 `flight-runner-contract.md` 与 `README.md`。两边都在契约文档末尾加一节，后合入的一方预合并时保留两节并顺延节号；本 change 的测试按标题找这一节，不按节号。C4 改的其余文件本 change 都没碰。
-- **ADR**：新增两份草案 `DRAFT-test-suite-standard-audited-outside-gates`、`DRAFT-test-remediation-tracks`。不修订任何在役 ADR。
+- **ADR**：新增两份草案 `0040-test-suite-standard-audited-outside-gates`、`0041-test-remediation-tracks`。不修订任何在役 ADR。
 - **依赖**：只用标准库。

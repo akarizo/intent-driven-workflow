@@ -13,9 +13,9 @@
 - **用户决策（2026-10-17，评审页 Q1–Q6 全取推荐）**：见 proposal。
 - **约束**：
   - 铁律 5（门禁红不收口）、铁律 9（零 token 判定）、铁律 10（未配置时行为不变即回退）；
-  - ADR `DRAFT-gate-evidence-not-self-reported`：新门禁要先回答「判据从哪来、谁能伪造」（见 D11）；
-  - ADR `DRAFT-baseline-reuse-by-content-fingerprint`：沿用只限本 change 旧基线、严格差异（本 change 照搬，D6）；
-  - ADR `DRAFT-test-gate-baseline-diff`：全量的预存红差分口径不变，检查不参与。
+  - ADR `0005-gate-evidence-not-self-reported`：新门禁要先回答「判据从哪来、谁能伪造」（见 D11）；
+  - ADR `0010-baseline-reuse-by-content-fingerprint`：沿用只限本 change 旧基线、严格差异（本 change 照搬，D6）；
+  - ADR `0008-test-gate-baseline-diff`：全量的预存红差分口径不变，检查不参与。
 
 C4 组件视图（轻量，`slice-gate.py` 内部；格式与先例 `baseline-incremental-reuse` 相同，用 plain Mermaid；本 change 新增的是「检查运行」组件和共用目录）：
 
@@ -136,7 +136,7 @@ flowchart LR
 - 照提案：`gate.checks` / `gate.checks_skip` / `GATE_PHASE` · `GATE_CHANGE` · `GATE_BASE_COMMIT` · `GATE_CHECK_DIR` / `flight-gate-checks` / G9（用户决策 Q6）。
 - `GATE_*` 是给仓库脚本的对外契约，与模板内部用的 `FLIGHT_G7_*` 区分开。
 
-### D11 判据从哪来、谁能伪造（ADR DRAFT-gate-evidence-not-self-reported）
+### D11 判据从哪来、谁能伪造（ADR 0005-gate-evidence-not-self-reported）
 - **判据**：检查命令的退出码，由 slice-gate 自己运行取得，不读任何模型叙述。
 - **命令来源**：人类审批过的 `slices.json`；改了 `baseline` 命令会让基线过期（D7）。
 - **谁能改弱**：检查脚本在仓库里时，执行体改它会被 G6 所有权拦下，除非计划把它划进某片 `owns`——那是人批准的，评审要看。这与 `gate.test` 指向仓内脚本时的信任模型相同。

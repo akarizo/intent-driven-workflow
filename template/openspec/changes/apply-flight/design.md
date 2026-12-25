@@ -2,7 +2,7 @@
 
 现状（2026-09-10 实测，5 个工作流会话）：`/opsx-apply` 逐 task 守门 = 冷启动实现 subagent → 冷启动 reviewer → 冷启动修复 → follow-up，串行；每 task 22–106 min；review + fix 占子 agent 时间 64–80%；主会话把 4.5k 字符回报全量灌回上下文，峰值 619–847k。审批页 `docs/apply-speed-redesign.html`（第 3 版）记录了归因与方案。
 
-现行 in-force ADR：`DRAFT-review-orchestration-watermark`（水位线增量模型）、`DRAFT-model-routing-defaults-for-template`。前者的前提是「多层评审必然存在、需去重」；本 change 把评审层减到一层（并行、离路径），水位线失去对象，故新 ADR 明确 supersede 它。后者关于 env 默认 sonnet 的决定保留，但其「env 压过一切」的事实陈述已被 Claude Code v2.1.251 改变，文档同步修正，不动 ADR。
+现行 in-force ADR：`0002-review-orchestration-watermark`（水位线增量模型）、`0001-model-routing-defaults-for-template`。前者的前提是「多层评审必然存在、需去重」；本 change 把评审层减到一层（并行、离路径），水位线失去对象，故新 ADR 明确 supersede 它。后者关于 env 默认 sonnet 的决定保留，但其「env 压过一切」的事实陈述已被 Claude Code v2.1.251 改变，文档同步修正，不动 ADR。
 
 ## Goals / Non-Goals
 
@@ -79,4 +79,4 @@
 
 - Workflow 内 `isolation: 'worktree'` 是否遵守 `worktree.baseRef: "head"`（文档写在 subagent 章节）——wave 3 实证。
 - `maxTurns` 到顶返回 partial 时 `schema` 输出如何表现——wave 3 实证。
-- 建议 supersede `DRAFT-review-orchestration-watermark`：多层评审去重的前提已不存在（本 change 的 adr 步骤处理）。
+- 建议 supersede `0002-review-orchestration-watermark`：多层评审去重的前提已不存在（本 change 的 adr 步骤处理）。

@@ -19,10 +19,10 @@
   - **R5**：代价不可见。
   - **附**：`GLOBAL_FILES` 写死（`:4727`），项目无法声明按名字动态加载的目录（afa `executor/dlib_impl`）。
 - **在役 ADR**：
-  - `DRAFT-baseline-reuse-by-content-fingerprint`：本 change 取代其中两项；
-  - `DRAFT-final-incremental-by-dependency-anchor`：决策 4 的一项已被 `DRAFT-builtin-scope-provider-and-shell-closure` 取代，分层一项已被 `DRAFT-tier-file-diffed-by-entry-in-final` 取代，其余在役，本 change 沿用；
-  - `DRAFT-gate-paired-checks-by-exit-code`：本 change 只扩展其环境契约，判定仍只看退出码；
-  - `DRAFT-scope-provider-mandatory-with-runtime-guard`：选测声明契约 v2，本 change 只加可选字段。
+  - `0010-baseline-reuse-by-content-fingerprint`：本 change 取代其中两项；
+  - `0014-final-incremental-by-dependency-anchor`：决策 4 的一项已被 `0019-builtin-scope-provider-and-shell-closure` 取代，分层一项已被 `0017-tier-file-diffed-by-entry-in-final` 取代，其余在役，本 change 沿用；
+  - `0012-gate-paired-checks-by-exit-code`：本 change 只扩展其环境契约，判定仍只看退出码；
+  - `0018-scope-provider-mandatory-with-runtime-guard`：选测声明契约 v2，本 change 只加可选字段。
 - **用户决策**（2026-11-09）：
   - Q1：跨 change 带预存红只经锚点放开；
   - Q2：锚点链按代数设上限，K=5，基线与 final 一起管；
@@ -74,7 +74,7 @@ C4 · 容器图（本 change 触及的部分；★ 为新增，◆ 为修改）
 **Non-Goals:**
 - 不改任何项目仓库（afa testgate、gateway 的 `gate.impacted`）：只交付契约文档（Q5）。
 - 不改基线池入池条件（仍只收全绿）。
-- 有测试分层文件时，基线仍恒全量（现状，`DRAFT-test-tiers-unit-baseline-by-audit-probe`）。
+- 有测试分层文件时，基线仍恒全量（现状，`0013-test-tiers-unit-baseline-by-audit-probe`）。
 - 不做"源路径 → 测试 glob"的影响映射（只做 `global` / `blind`，见 Open Questions）。
 - 不做跨机器共享锚点；不改 G7；不加 CI。
 - 不阻断起飞（Q3）。
@@ -130,7 +130,7 @@ C4 · 容器图（本 change 触及的部分；★ 为新增，◆ 为修改）
 - **`global`**：
   - 进 `_full_triggers`：Δ 路径与任一 glob 匹配（`fnmatch` 对仓库相对完整路径）→ 触发项 `declared-global:<glob>`；
   - final 原因文字为"Δ 命中项目声明的全局路径 <glob>：<路径>"；
-  - 内建提供方的计划期预测走同一函数，自动一致（`DRAFT-builtin-scope-provider-and-shell-closure` 决策 1）。
+  - 内建提供方的计划期预测走同一函数，自动一致（`0019-builtin-scope-provider-and-shell-closure` 决策 1）。
 - **`blind`**：进 `_final_select`，匹配的现存测试文件并入选中集合。
 - **为什么放 `gate-scope.json`**：它已是仓库级、声明式、被列为"声明文件不触发全量"的门禁配置，全局与盲区也直接影响选测预测。另开文件会让同一套触发规则读两处。
 - **否决**：
@@ -236,7 +236,7 @@ C4 · 容器图（本 change 触及的部分；★ 为新增，◆ 为修改）
 
 ## Risks / Trade-offs
 
-- **[依赖图漏记 → 基线把红记成绿]**：基线现在也会经锚点推导，与增量 final 是同一类盲区（`DRAFT-final-incremental-by-dependency-anchor` 已接受）。
+- **[依赖图漏记 → 基线把红记成绿]**：基线现在也会经锚点推导，与增量 final 是同一类盲区（`0014-final-incremental-by-dependency-anchor` 已接受）。
   → 对策：
   - 锚点失败的文件必重跑；
   - 全局文件与声明的 `global` 触发全量；
@@ -279,10 +279,10 @@ C4 · 容器图（本 change 触及的部分；★ 为新增，◆ 为修改）
 
 ## Open Questions
 
-- **ADR 取代**：`DRAFT-baseline-reuse-by-content-fingerprint` 的两项决策被本 change 修订：
+- **ADR 取代**：`0010-baseline-reuse-by-content-fingerprint` 的两项决策被本 change 修订：
   - "只有测试文件变了才复用全量"——扩展为经锚点按依赖图复用；
   - "跨 change 只复用全绿"——锚点路径放开带红，基线池不变。
-  由新 ADR `DRAFT-baseline-reuse-via-dependency-anchor` 记录取代，原 ADR 不改；其"盲区"一节的兜底论证随之换成 D7 的"失败文件必重跑"与 D6 的链长上限。
-- **检查契约扩展**：`DRAFT-gate-paired-checks-by-exit-code` 的环境契约新增 `GATE_TEST_RESULT`，判定仍只看退出码，不构成取代；与运行器契约一起记入新 ADR `DRAFT-gate-test-result-handoff-and-runner-contract`。
+  由新 ADR `0024-baseline-reuse-via-dependency-anchor` 记录取代，原 ADR 不改；其"盲区"一节的兜底论证随之换成 D7 的"失败文件必重跑"与 D6 的链长上限。
+- **检查契约扩展**：`0012-gate-paired-checks-by-exit-code` 的环境契约新增 `GATE_TEST_RESULT`，判定仍只看退出码，不构成取代；与运行器契约一起记入新 ADR `0025-gate-test-result-handoff-and-runner-contract`。
 - **K 的默认值**：5 是没有对账数据时的保守选择；afa 接入后用对账结果复核，经 `anchor_max_hops` 调整。
 - **影响映射**（"源路径 glob → 测试 glob"）：比 `global` 更精确，afa 的 `dlib_impl` 会受益。等 `global` 的实际命中数据出来再定（backlog）。

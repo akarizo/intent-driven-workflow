@@ -25,7 +25,7 @@
 - **清理**：安全档自动执行，铁律 6 加授权例外。
 - **组织方式**：一个 change 分三片。
 
-在役 ADR 中相关的是 `DRAFT-memory-as-fifth-resident-carrier` 原则 4：「准入判断由人守，lint 不得裁决」。本设计不让 lint 裁决。人的审核点从逐条问答移到「较大差异对齐 + PR review」，见 Open Questions。
+在役 ADR 中相关的是 `0003-memory-as-fifth-resident-carrier` 原则 4：「准入判断由人守，lint 不得裁决」。本设计不让 lint 裁决。人的审核点从逐条问答移到「较大差异对齐 + PR review」，见 Open Questions。
 
 ```
 C4 · 容器图（本 change 触及的部分；★ 为新增，◆ 为修改）
@@ -273,6 +273,6 @@ fetch --prune（--no-fetch 跳过；失败记 failed，继续离线判定）
 
 ## Open Questions
 
-- **原则 4 是否需要 supersede**：在役 ADR `DRAFT-memory-as-fifth-resident-carrier` 原则 4 写「准入判断由人守，lint 不得裁决」。本设计不让 lint 裁决，所以不违背它的字面。人的审核点从逐条问答移到较大差异对齐和 PR review。判断是补充而非推翻，因此不 supersede，由新 ADR `DRAFT-memory-sedimentation-auto-with-divergence-alignment` 记录。审批时若认为这属于推翻，应改为 supersede。
+- **原则 4 是否需要 supersede**：在役 ADR `0003-memory-as-fifth-resident-carrier` 原则 4 写「准入判断由人守，lint 不得裁决」。本设计不让 lint 裁决，所以不违背它的字面。人的审核点从逐条问答移到较大差异对齐和 PR review。判断是补充而非推翻，因此不 supersede，由新 ADR `0021-memory-sedimentation-auto-with-divergence-alignment` 记录。审批时若认为这属于推翻，应改为 supersede。
 - **E 类证据的机械抽取**：可以从 `gate-report.md` 按 G 编号聚合红记录，从 `review-findings.json` 聚合 `blocked` / `fixed`，做成零 token 的抽取器。本 change 不做；连续 2 个 change 出现模型漏报或错报 E 类时再立项。
 - **Claude Code 是否 lock 隔离 worktree**：未实测。D4 不依赖它；可以在下一次飞行时顺带观察。

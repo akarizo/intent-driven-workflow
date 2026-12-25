@@ -14,10 +14,10 @@
 
 **在役 ADR 的约束**：
 
-- `DRAFT-repo-selector-reports-scope-at-plan-time` 决策 5、6、7（逐项表态、审批页可见、理由不进 `plan_sha`）与 `DRAFT-scope-provider-mandatory-with-runtime-guard` 决策 4、5（开跑前复核、理由以 approve 提交为准）：D3 直接复用，不改。
-- `DRAFT-builtin-scope-provider-and-shell-closure`：「非 pytest 运行器与部件形态的 final 恒全量，属于设计边界，只注明，不要求写理由」。D3 保留这条豁免。
-- `DRAFT-baseline-reuse-by-content-fingerprint`：快照记「未提交改动的 git blob id；软链取链接文本的 blob」。D2 给 gitlink 补一种取值，是同一规则的延伸，不取代它。
-- `DRAFT-gate-test-result-handoff-and-runner-contract` 决策 4（依赖图未测给四类原因与修法）：D3 在它之上加处置，不改分类。
+- `0016-repo-selector-reports-scope-at-plan-time` 决策 5、6、7（逐项表态、审批页可见、理由不进 `plan_sha`）与 `0018-scope-provider-mandatory-with-runtime-guard` 决策 4、5（开跑前复核、理由以 approve 提交为准）：D3 直接复用，不改。
+- `0019-builtin-scope-provider-and-shell-closure`：「非 pytest 运行器与部件形态的 final 恒全量，属于设计边界，只注明，不要求写理由」。D3 保留这条豁免。
+- `0010-baseline-reuse-by-content-fingerprint`：快照记「未提交改动的 git blob id；软链取链接文本的 blob」。D2 给 gitlink 补一种取值，是同一规则的延伸，不取代它。
+- `0025-gate-test-result-handoff-and-runner-contract` 决策 4（依赖图未测给四类原因与修法）：D3 在它之上加处置，不改分类。
 
 ```
 C4 · 容器图（轻量 C4 风格；◆ 修改，✂ 删除的写入）
@@ -160,5 +160,5 @@ C4 · 容器图（轻量 C4 风格；◆ 修改，✂ 删除的写入）
 - **与方案页不一致的两处**（都已按上面的决策写进规格，请在审批时确认）：
   - D4：没有把「工件在 baseline 之前提交」写进 propose，改为在脚本里让 gitlink 的指纹前后一致。
   - D3：包装脚本的静态检查只提示不判红；判红以基线的 `deps_unmeasured` 为准。
-- **内建声明下的非 pytest 仓库**（如 gateway 的 `cargo test`）按在役 ADR 仍是设计边界，不要求写理由。方案页 Q5 的字面范围包含它们；要纳入就得另立 ADR 取代 `DRAFT-builtin-scope-provider-and-shell-closure` 的那一条，本 change 没做。
+- **内建声明下的非 pytest 仓库**（如 gateway 的 `cargo test`）按在役 ADR 仍是设计边界，不要求写理由。方案页 Q5 的字面范围包含它们；要纳入就得另立 ADR 取代 `0019-builtin-scope-provider-and-shell-closure` 的那一条，本 change 没做。
 - **顺带发现（不在范围）**：`spec_html.py` 的 `scope_provider` 用 `len(decl) != 1` 判声明形状，`gate-scope.json` 带了 `global` / `blind` / `anchor_max_hops` 时会被显示成「未声明选测范围」。

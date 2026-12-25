@@ -14,7 +14,7 @@
 
 **I · 回退路径写了 effort**：回退路径写着 `effort: high`，但 Agent 工具没有这个参数。文档错；实际 effort 由 agent frontmatter 决定，数值本来就对。
 
-A 在交接里的修法 ①（脚本改取 integrator 返回的 commit）被同一份 journal 否定：w1 返回的是它最后一次提交后的 HEAD，w2 返回的是 final 时的 `6bc66a7`，实际 tip 却是 `f1e6b95`。判据只能来自 git（`DRAFT-gate-evidence-not-self-reported`）。
+A 在交接里的修法 ①（脚本改取 integrator 返回的 commit）被同一份 journal 否定：w1 返回的是它最后一次提交后的 HEAD，w2 返回的是 final 时的 `6bc66a7`，实际 tip 却是 `f1e6b95`。判据只能来自 git（`0005-gate-evidence-not-self-reported`）。
 
 **决策来源**：2026-09-24 决策页 Q1–Q7（`docs/flight-wave-fixes.html`），用户选全部推荐项：范围 A、B、D、F、H、I；A 用 start 祖先校验；B 用独立返回结构；合为一个 change。
 

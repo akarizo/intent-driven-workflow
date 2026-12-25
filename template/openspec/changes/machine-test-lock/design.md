@@ -25,9 +25,9 @@
 
 **在役 ADR**：
 
-- `DRAFT-gate-test-result-handoff-and-runner-contract`：`FLIGHT_` / `GATE_` 前缀是每次运行都变的变量，项目缓存键须剔除，白名单重建环境时须放行 `FLIGHT_` 前缀。本设计新增的 `FLIGHT_LOCK_*` 沿用这条约定，不偏离。
-- `DRAFT-test-tiers-unit-baseline-by-audit-probe`：G10 慢候选单独重跑确认。本设计不改这套判定，只在确知争抢的那一次把结论降级。
-- `DRAFT-gate-evidence-not-self-reported`：留痕由脚本写。排队与耗时同样由脚本写进时间线。
+- `0025-gate-test-result-handoff-and-runner-contract`：`FLIGHT_` / `GATE_` 前缀是每次运行都变的变量，项目缓存键须剔除，白名单重建环境时须放行 `FLIGHT_` 前缀。本设计新增的 `FLIGHT_LOCK_*` 沿用这条约定，不偏离。
+- `0013-test-tiers-unit-baseline-by-audit-probe`：G10 慢候选单独重跑确认。本设计不改这套判定，只在确知争抢的那一次把结论降级。
+- `0005-gate-evidence-not-self-reported`：留痕由脚本写。排队与耗时同样由脚本写进时间线。
 - 没有需要 supersede 的 ADR。
 
 ```

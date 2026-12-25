@@ -28,7 +28,7 @@
   - `dead-attempt`：worktree 属于已落地 change，提交没进任何其他分支。有自己的分支 → safe；游离 HEAD → manual。
   - 已归档的 change（`openspec/changes/archive/<日期>-<名>/`）也算已落地。
 - **文档同步**：`clean-after-merged.md` 原因表补 `landed` / `dead-attempt`；铁律 6（根 `CLAUDE.md` 与 `template/CLAUDE.md.snippet`）写明收口回收与归档；README 同步。
-- **新 ADR**：扩展 `DRAFT-slice-worktrees-reaped-after-merge` 的回收时机与判据。只取代它的「merge 之外的脚本不得删除 worktree」一条，其余在役。
+- **新 ADR**：扩展 `0035-slice-worktrees-reaped-after-merge` 的回收时机与判据。只取代它的「merge 之外的脚本不得删除 worktree」一条，其余在役。
 
 ## Capabilities
 
@@ -43,7 +43,7 @@
 
 - **代码**：`template/.claude/hooks/slice-gate.py`（新子命令 `reap`，复用现有 `_reap_one`）、`template/.claude/hooks/merged-cleanup.py`（判据与已落地 change 识别）。
 - **文档**：`template/.claude/commands/opsx-apply.md`、`template/.claude/skills/openspec-apply-change/SKILL.md`、`template/.claude/commands/clean-after-merged.md`、`CLAUDE.md`、`template/CLAUDE.md.snippet`、`README.md`。
-- **ADR**：新增 `template/openspec/adr/DRAFT-flight-close-reaps-slice-worktrees.md`。
+- **ADR**：新增 `template/openspec/adr/0042-flight-close-reaps-slice-worktrees.md`。
 - **行为**：
   - 收口多一步，秒级。
   - `/clean-after-merged` 的 safe 档会多收执行体 worktree。

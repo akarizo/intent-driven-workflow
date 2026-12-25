@@ -35,8 +35,8 @@ afa 的 `admin/viewer` 子仓是从 change 家**借出**的子仓 worktree（`.g
 **在役约束**
 
 - 铁律 6；
-- `DRAFT-slice-worktrees-reaped-after-merge`（决策 1–6，以及「merge 之外的脚本不得删除 worktree；需要新的回收时机时扩展本决策」）；
-- `DRAFT-post-merge-cleanup-by-tiered-script`（三档语义：safe = 执行后不丢任何未落地内容；判不准往保守落；`branch -D` 永远交人）。
+- `0035-slice-worktrees-reaped-after-merge`（决策 1–6，以及「merge 之外的脚本不得删除 worktree；需要新的回收时机时扩展本决策」）；
+- `0022-post-merge-cleanup-by-tiered-script`（三档语义：safe = 执行后不丢任何未落地内容；判不准往保守落；`branch -D` 永远交人）。
 
 ### 容器视图（ASCII，C4 风格的轻量容器图）
 
@@ -169,4 +169,4 @@ timeline 追加 reap 事件；打印 JSON；exit 0
 
 ## Open Questions
 
-- 无阻断项。ADR 步骤会新立 `DRAFT-flight-close-reaps-slice-worktrees`，只取代 `DRAFT-slice-worktrees-reaped-after-merge` 的「merge 之外的脚本不得删除 worktree」与「不覆盖存量 / 未交回 / blocked」两条，决策 1–6 在役；与 `DRAFT-post-merge-cleanup-by-tiered-script` 是扩展关系（新增判据，三档语义不变），不取代。
+- 无阻断项。ADR 步骤会新立 `0042-flight-close-reaps-slice-worktrees`，只取代 `0035-slice-worktrees-reaped-after-merge` 的「merge 之外的脚本不得删除 worktree」与「不覆盖存量 / 未交回 / blocked」两条，决策 1–6 在役；与 `0022-post-merge-cleanup-by-tiered-script` 是扩展关系（新增判据，三档语义不变），不取代。

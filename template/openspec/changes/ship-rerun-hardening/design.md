@@ -17,11 +17,11 @@
 
 **在役 ADR 的约束**：
 
-- `DRAFT-final-incremental-by-dependency-anchor` 决策 4「没有可用锚点即全量」、决策 5「`ship` 按两棵树的差判 final 是否过期」：D5 给前者加一个例外，D2 给后者的「差」加一类不计的路径。新立 ADR 记录，原文不改。
-- `DRAFT-baseline-reuse-by-content-fingerprint`（只改测试文件才复用）与 `DRAFT-baseline-reuse-via-dependency-anchor`：D2 在两条路上各去掉 `inert` 路径，判据本身不变。
-- `DRAFT-gate-test-result-handoff-and-runner-contract` 决策 1（结果文件写明 `mode` / `inherited` / `complete`，由检查自己决定）：D6 在它之内加一个 `mode` 取值。
-- `DRAFT-unmeasured-deps-need-plan-statement`（C1）：依赖图未测须表态。本 change 不改它；无图退路只在已经表态（或配了 `gate.pytest` 的可复现运行器）的前提下生效。
-- `DRAFT-repo-selector-reports-scope-at-plan-time`、`DRAFT-scope-provider-mandatory-with-runtime-guard`：`gate-scope.json` 的形状校验与开跑前复核，D3 的核对挂在同一处。
+- `0014-final-incremental-by-dependency-anchor` 决策 4「没有可用锚点即全量」、决策 5「`ship` 按两棵树的差判 final 是否过期」：D5 给前者加一个例外，D2 给后者的「差」加一类不计的路径。新立 ADR 记录，原文不改。
+- `0010-baseline-reuse-by-content-fingerprint`（只改测试文件才复用）与 `0024-baseline-reuse-via-dependency-anchor`：D2 在两条路上各去掉 `inert` 路径，判据本身不变。
+- `0025-gate-test-result-handoff-and-runner-contract` 决策 1（结果文件写明 `mode` / `inherited` / `complete`，由检查自己决定）：D6 在它之内加一个 `mode` 取值。
+- `0028-unmeasured-deps-need-plan-statement`（C1）：依赖图未测须表态。本 change 不改它；无图退路只在已经表态（或配了 `gate.pytest` 的可复现运行器）的前提下生效。
+- `0016-repo-selector-reports-scope-at-plan-time`、`0018-scope-provider-mandatory-with-runtime-guard`：`gate-scope.json` 的形状校验与开跑前复核，D3 的核对挂在同一处。
 
 ```
 C4 · 容器图（轻量 C4 风格；◆ 修改，＋ 新增）
@@ -203,6 +203,6 @@ C4 · 容器图（轻量 C4 风格；◆ 修改，＋ 新增）
   - D5：补跑红时 final 直接判红，不像 baseline 那样退回全量。
   - D2：起飞前检查的「基线过期」不看 `inert`。方案页只说了「baseline 的复用判定」，这里把它限定为复用，不含过期判定。
 - **对账用哪条锚点**：现在取池里同指纹最新的一条。若实际使用中多报矛盾成了噪声，可改成「final 会选的那条」，代价是 lint 阶段常常没有可用的。
-- **C1 遗留、仍未决**：内建声明下的非 pytest 运行器与部件形态不要求为「依赖图未测」表态（在役 ADR `DRAFT-builtin-scope-provider-and-shell-closure`）。本 change 不动它。
+- **C1 遗留、仍未决**：内建声明下的非 pytest 运行器与部件形态不要求为「依赖图未测」表态（在役 ADR `0019-builtin-scope-provider-and-shell-closure`）。本 change 不动它。
 - **审批页会把带可选字段的声明显示成「未声明」**（既有问题，不在本 change 范围）：`spec_html.py` 的 `scope_provider`（`:583`）用 `len(decl) != 1` 判声明形状，`gate-scope.json` 只要多一个 `global` / `blind` / `inert` 就落到「未声明选测范围」。门禁自己的判定不受影响，但写了 `inert` 的仓库在 `spec.html` 上会看到错误的说明。建议在下游开始写 `inert` 之前修掉（一行判断加一条测试），是并进本 change 还是单开 mini，请审批时定。
 - **无图退路与测试分层**：配了 `test-tiers.json` 的仓库不走这条路（探针与区域的处理都在锚点路径里）。有需要时再单独设计。

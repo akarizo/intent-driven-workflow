@@ -59,7 +59,7 @@
 - **代码**：新增 `template/.claude/hooks/flight-lock.py`；改 `template/.claude/hooks/slice-gate.py`（调用点、输出字段、备注、G10 降级）、`test-tiers.py`（`run` / `probe` 持锁）、`flight-doctor.py`（`cost` 解析、`doctor` 两节）。
 - **测试**：新增 `tests/test_flight_lock.py`、`tests/lock_helpers.py`、`tests/test_gate_lock.py`、`tests/test_gate_cost_note.py`、`tests/test_flight_doctor_lock.py`、`tests/test_lock_docs.py`；`tests/conftest.py` 给整个套件指定临时锁目录（本仓测试会在子进程里跑门禁，不能去排真实的全机锁）。
 - **文档**：`template/.claude/flight-runner-contract.md`、`template/.claude/commands/{opsx-apply,opsx-propose,test-tiers}.md`、`template/.claude/skills/{openspec-apply-change,openspec-propose}/SKILL.md`、`README.md`。
-- **ADR**：新增 `template/openspec/adr/DRAFT-machine-wide-test-lock.md`。
+- **ADR**：新增 `template/openspec/adr/0029-machine-wide-test-lock.md`。
 - **行为变化**：同一用户在同一台机器上的多条飞行，全量类运行改为排队；`FLIGHT_LOCK=off` 恢复原行为。输出 JSON 与时间线只增不改；`flight-doctor.py cost --json` 的新数据放在新的顶层键里，已有键的形状不变。
 - **下游**：已安装的仓库跑 `./install.sh --upgrade` 拿到新 hook；项目侧缓存键按契约第 4 节已须剔除 `FLIGHT_` 前缀，新增的 `FLIGHT_LOCK_*` 变量不需要额外处理。
 - **与方案页的两处出入**（详见 design D5、D6）：放弃等待的上限按**持有者**算而不是按排队方自己算；`FLIGHT_LOCK=off` 与平台不支持时 G10 **不**降级。

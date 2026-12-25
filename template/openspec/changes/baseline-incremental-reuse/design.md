@@ -26,9 +26,9 @@
   - 铁律 5（门禁红不收口）；
   - 铁律 9（零 token 判定）；
   - 铁律 10（回退：`--full` 恒等于旧行为）；
-  - ADR `DRAFT-test-gate-baseline-diff`（预存红差分口径不变）；
-  - ADR `DRAFT-gate-evidence-not-self-reported`（判定不出 fail-closed）；
-  - ADR `DRAFT-workflow-edition-repo` 第 3 条（依赖插件的部分在本仓重新设计）。
+  - ADR `0008-test-gate-baseline-diff`（预存红差分口径不变）；
+  - ADR `0005-gate-evidence-not-self-reported`（判定不出 fail-closed）；
+  - ADR `0009-workflow-edition-repo` 第 3 条（依赖插件的部分在本仓重新设计）。
 
 C4 组件视图（轻量，`slice-gate.py` 内部；数据存放位置是本 change 新增的关注点）：
 
@@ -264,5 +264,5 @@ flowchart TD
 ## Open Questions
 
 - 无。
-  - ADR `DRAFT-test-gate-baseline-diff` 继续有效：本变更是它的延伸（复用记录下来的预存红集），不推翻它，所以另起 ADR `DRAFT-baseline-reuse-by-content-fingerprint`。
-  - verify 推导改变的是「verify 在基线上绿」的取证方式，不改它的要求，另起 ADR `DRAFT-baseline-verify-derived-from-full-suite`。
+  - ADR `0008-test-gate-baseline-diff` 继续有效：本变更是它的延伸（复用记录下来的预存红集），不推翻它，所以另起 ADR `0010-baseline-reuse-by-content-fingerprint`。
+  - verify 推导改变的是「verify 在基线上绿」的取证方式，不改它的要求，另起 ADR `0011-baseline-verify-derived-from-full-suite`。

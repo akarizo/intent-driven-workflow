@@ -31,7 +31,7 @@
 - **安装器**：
   - 新装和 `--upgrade` 缺声明时都调用 `slice-gate.py scope-seed`。没有历史 change，或历史 `gate.test` 全部可识别 → 种 `{"builtin": true}`；否则不种，并在安装摘要醒目提示接入 cmd 提供方。
   - 已有声明不动，只打印出来。
-  - 不新增参数、不交互（遵守 `DRAFT-installer-versioned-with-template` 决策 2）。
+  - 不新增参数、不交互（遵守 `0007-installer-versioned-with-template` 决策 2）。
 - **文档**：schema、`/opsx-propose`、`/opsx-apply`、`/opsx-verify` 及各自同名 skill、README 同步契约 v2。本仓库自己声明 `template/openspec/gate-scope.json` = `{"builtin": true}`。
 - **不变**：`gate.scope` / `gate.scope_full_reason` 仍不进 `plan_sha`；报告形状 `{full, triggers, count?}`、300 秒上限、失败即红都不变；`gate.impacted`、部件形态 final 的判定不变。
 
@@ -52,6 +52,6 @@
 
 - **代码**：`template/.claude/hooks/slice-gate.py`（提供方解析、内建预测、shell 闭包、baseline / final 守卫、`scope-seed` 子命令）、`template/.claude/hooks/spec_html.py`（选测范围小节恒显示提供方状态）、`install.sh`（调用 `scope-seed`、摘要打印）。
 - **测试**：新增 `tests/test_scope_contract_v2.py`、`tests/test_builtin_scope_precision.py`、`tests/test_scope_runtime_guard.py`；追加 `tests/test_spec_html_scope.py`、`tests/test_install.py`、`tests/test_scope_docs.py`。`tests/conftest.py` 的 `git_repo` 默认带一份「恒报未全选」的 cmd 声明，避免既有用例因「未声明 → 红」整体失效。⚠ `conftest.py` 是全局文件，所以本 change 自己的 final 必然全量，已在计划 `gate.scope` 如实声明。另顺带修了一个既有的不稳定用例：`tests/final_helpers.py::change_and_commit` 写完后把修改时间推后 2 秒，避免同一秒内的等长改写命中旧的字节码缓存与 pytest 断言改写缓存，并由新增的 `tests/test_final_helpers.py` 锁住。它曾让前三次基线变红；用户 2026-11-07 授权在起飞前、propose 期完成，见 design D15。
-- **文档**：schema、3 个命令及各自同名 skill、README；2 份新 ADR，部分 supersede `DRAFT-repo-selector-reports-scope-at-plan-time` 与 `DRAFT-final-incremental-by-dependency-anchor`。
+- **文档**：schema、3 个命令及各自同名 skill、README；2 份新 ADR，部分 supersede `0016-repo-selector-reports-scope-at-plan-time` 与 `0014-final-incremental-by-dependency-anchor`。
 - **已装仓库**：升级后，历史 `gate.test` 可识别的仓库自动受保护。像 afa 这样自带选测的仓库，要先接入 cmd 提供方，否则新 change 会判红。afa 的接入 change 与本 change 并行推进，两边合入后再升级 afa。在飞的 change 用的是自己分支里的旧 `.claude`，不受影响。
 - **无**新依赖、部署或数据变化。

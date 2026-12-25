@@ -2,7 +2,7 @@
 
 **触发器命中**：跨模块（hooks / workflow / agents / commands / skills / install.sh）+ 改公共契约（`start --expect-branch`、工作流参数 `expectHead → branch`、合回返回结构、`ship` 新鲜度判据）→ 写实质设计。决策页与证据：`docs/flight-wave-fixes.html`（2026-09-24，用户选全部推荐项）。
 
-**ADR**：不新增。A 是 `DRAFT-gate-evidence-not-self-reported`（判据只认 git / 文件系统 / 转录 / hook）的直接应用；B、D 是 `DRAFT-apply-as-flight`「调度用确定性脚本 · 评判用机械门禁 · 收口跑全量门禁」下的契约细化，不改变任何在役 ADR 的决定。
+**ADR**：不新增。A 是 `0005-gate-evidence-not-self-reported`（判据只认 git / 文件系统 / 转录 / hook）的直接应用；B、D 是 `0004-apply-as-flight`「调度用确定性脚本 · 评判用机械门禁 · 收口跑全量门禁」下的契约细化，不改变任何在役 ADR 的决定。
 
 **图示约定（c4-diagrams）**：用途 = 对现有代码的变更设计；格式 = 普通 Mermaid（flowchart / sequenceDiagram）；严格度 = 轻量 C4 风格，只画一张容器图与一张动态图。三项按用户「都按推荐」的指示作为假设，未单独问询。
 

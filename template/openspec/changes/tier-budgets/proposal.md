@@ -23,7 +23,7 @@ propose 期用 afa 体检留下的数据量了噪声（`calibration/`），结�
   - 基线账本里就有的用例超线 → 只警告（「老债」与「本次量到超线」分开计数）；
   - 没实测的（沿用）、没有耗时的、所在区域没写 `case_sec` 的不判。
 - **层总量预算**（新增 `G14 tier budget`，按账本里该层全部用例耗时之和判）：单元层超预算判红（baseline 与 final 都判）；区域超预算只警告，并列出最慢的 3 条与本 change 新增的秒数。
-- **争抢下降级**：排队放弃后不加锁跑出来的那一次，G13 / G14 与 G10 一样降为警告（沿用 `DRAFT-machine-wide-test-lock` 第 7 条的口径）。
+- **争抢下降级**：排队放弃后不加锁跑出来的那一次，G13 / G14 与 G10 一样降为警告（沿用 `0029-machine-wide-test-lock` 第 7 条的口径）。
 - **预算与放行的改动要被看见**：final 把分层文件里的预算、放行名单与基线 commit 上的版本逐项比较，有变动就写进警告与 PR 正文的「## 测试变更」。
 - **放行命令**（`test-tiers.py allow-slow`）：新增 `--limit-sec` 与 `--expires`；两者都没写时照常放行，但打印一行提示。
 - **报告**：
@@ -68,5 +68,5 @@ propose 期用 afa 体检留下的数据量了噪声（`calibration/`），结�
 - **文档**：`template/.claude/flight-runner-contract.md`、`template/.claude/commands/test-tiers.md`、`README.md`。
 - **已安装仓库**：升级后不写 `budget`、不给放行加新字段就没有任何行为变化。唯一无条件生效的是锁持有上限的取值（变长，不会变短）与对账里两个建议项的收窄（只影响报告）。
 - **在途 change**：`slice-resume-deterministic`（C3）同改 `slice-gate.py`（`start` / `merge` / `record` / 留痕）与 `README.md`，函数与段落不重叠；谁后合入谁预合并。
-- **ADR**：新增一份草案 `DRAFT-time-budgets-ratchet-on-ledger`，它修订 `DRAFT-test-tiers-unit-baseline-by-audit-probe` 里「阈值不可配置」这一句（改为「可在分层文件里按层声明，不可经环境变量或计划文件改」），其余条款继续有效。
+- **ADR**：新增一份草案 `0036-time-budgets-ratchet-on-ledger`，它修订 `0013-test-tiers-unit-baseline-by-audit-probe` 里「阈值不可配置」这一句（改为「可在分层文件里按层声明，不可经环境变量或计划文件改」），其余条款继续有效。
 - **依赖**：只用标准库。判定依赖 `test-ledger.py`；它缺失或出错时 G13 / G14 不判、只留警告，G10 不受影响。

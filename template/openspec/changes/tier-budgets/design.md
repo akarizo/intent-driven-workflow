@@ -24,12 +24,12 @@
 
 **在役 ADR 与本设计的关系**：
 
-- `DRAFT-test-tiers-unit-baseline-by-audit-probe`：两层、按路径归层、探针判纯度与耗时、放行要人类原话——都保留。其中「阈值不可配置」一句由本设计修订，见 D2 与 Open Questions。它否决的「阈值用环境变量可调」「一次超线即红」继续否决。
-- `DRAFT-machine-wide-test-lock` 第 7 条：时间类判定只在确知争抢（`timeout`）时降级，`off` / `unavailable` 照常判。本设计把新判定并进同一条规则，不另立口径。
-- `DRAFT-test-ledger-outside-repo-follows-anchors` 第 5、6 条：「要不要按账本判红由后续决策另定」「账本永不让门禁失败」。本设计就是那个后续决策；判定失败时退回不判。
-- `DRAFT-tier-file-diffed-by-entry-in-final`：分层指纹取单元层条目。`budget` 写在 `unit` 条目里，改它会让锚点不可用、下一次 final 全量——这正是需要的（换了线，沿用的用例要重判）。区域条目同理（该区域必跑）。`slow_allow` 只比较用例 id 清单，`limit_sec` / `expires` 的改动不触发重跑。
-- `DRAFT-measurements-stay-out-of-plan-files`：预算是判据，写在仓库级分层文件里；度量在账本里。计划文件不动。
-- `DRAFT-gate-evidence-not-self-reported`：判定与报告都由脚本出。
+- `0013-test-tiers-unit-baseline-by-audit-probe`：两层、按路径归层、探针判纯度与耗时、放行要人类原话——都保留。其中「阈值不可配置」一句由本设计修订，见 D2 与 Open Questions。它否决的「阈值用环境变量可调」「一次超线即红」继续否决。
+- `0029-machine-wide-test-lock` 第 7 条：时间类判定只在确知争抢（`timeout`）时降级，`off` / `unavailable` 照常判。本设计把新判定并进同一条规则，不另立口径。
+- `0032-test-ledger-outside-repo-follows-anchors` 第 5、6 条：「要不要按账本判红由后续决策另定」「账本永不让门禁失败」。本设计就是那个后续决策；判定失败时退回不判。
+- `0017-tier-file-diffed-by-entry-in-final`：分层指纹取单元层条目。`budget` 写在 `unit` 条目里，改它会让锚点不可用、下一次 final 全量——这正是需要的（换了线，沿用的用例要重判）。区域条目同理（该区域必跑）。`slow_allow` 只比较用例 id 清单，`limit_sec` / `expires` 的改动不触发重跑。
+- `0027-measurements-stay-out-of-plan-files`：预算是判据，写在仓库级分层文件里；度量在账本里。计划文件不动。
+- `0005-gate-evidence-not-self-reported`：判定与报告都由脚本出。
 
 ```
 C4 · 组件图（轻量 C4 风格；★ 新增，◆ 修改）
@@ -97,7 +97,7 @@ C4 · 组件图（轻量 C4 风格；★ 新增，◆ 修改）
   - 距到期 ≤ 14 天：警告文本带「将于 <日期> 到期」（**14 是草案，没有数据**）；
   - 两个字段都没有的旧条目：与现在完全一样。
 - 「今天」取 UTC 日期，由 `slice-gate.py` 取，传给判定函数（纯函数可测）。
-- **修订了在役 ADR 的一句话**：`DRAFT-test-tiers-unit-baseline-by-audit-probe` 写的是「阈值不可配置」，理由是被门禁的一方不该能改判据。本设计允许在分层文件里改，并用 D7 把改动摆到评审的人面前；环境变量与计划文件仍然改不了它。
+- **修订了在役 ADR 的一句话**：`0013-test-tiers-unit-baseline-by-audit-probe` 写的是「阈值不可配置」，理由是被门禁的一方不该能改判据。本设计允许在分层文件里改，并用 D7 把改动摆到评审的人面前；环境变量与计划文件仍然改不了它。
 - **备选**：到期后只警告——被否：没有人必须回应的提醒等于没有（方案页根因 R2）。代价见 Risks。
 
 ### D3 · 集成层单条：按账本判，新增的判红，已有的只警告 ⚠ 与方案页不同
@@ -140,7 +140,7 @@ C4 · 组件图（轻量 C4 风格；★ 新增，◆ 修改）
 ### D6 · 降级只认 `timeout`，与 G10 同一条规则
 
 - `_time_verdicts` 的前缀从一个扩成三个：`G10 slow unit test`、`G13 slow integration test`、`G14 tier budget`。
-- `off`、`unavailable`、`nested` 照常判（`DRAFT-machine-wide-test-lock` 第 7 条的理由不变：否则关锁的 CI 里时间判定永久失效）。
+- `off`、`unavailable`、`nested` 照常判（`0029-machine-wide-test-lock` 第 7 条的理由不变：否则关锁的 CI 里时间判定永久失效）。
 - 基线账本是在 `timeout` 下量的：只影响「老债」与「本次量到超线」的划分，两者都是警告，不另作处理。
 
 ### D7 · 预算与放行的改动摆到评审面前
@@ -260,6 +260,6 @@ C4 · 组件图（轻量 C4 风格；★ 新增，◆ 修改）
 **以后再定**：
 
 - **加锁之后的噪声**：等几个 change 的账本攒出同树重复测量（基线账本与收口账本里都实测、且代码没动的用例），再看「涨过线」能不能改判红。数据来源已经有了，不需要新采集。
-- **在役 ADR 的修订方式**：`DRAFT-test-tiers-unit-baseline-by-audit-probe` 尚未编号。新 ADR 草案写明只修订「阈值不可配置」一句、其余条款继续有效；编号时由合入的人决定是整体 supersede 还是保留两份并存。
+- **在役 ADR 的修订方式**：`0013-test-tiers-unit-baseline-by-audit-probe` 尚未编号。新 ADR 草案写明只修订「阈值不可配置」一句、其余条款继续有效；编号时由合入的人决定是整体 supersede 还是保留两份并存。
 - **切片门禁的预算**：切片门禁不落账。C3 把留痕移到共用目录之后可以重新考虑。
 - **跨机器**：PR 在另一台机器上开时没有基线账本，集成层单条不判。是否把基线的超线清单入库，等实际出现这种用法再定。

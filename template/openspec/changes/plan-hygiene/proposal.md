@@ -50,7 +50,7 @@ afa 的 `key-features-keyft` 飞行一共要了 4 次「起飞」，其中 2 次
 
 - **代码**：`template/.claude/hooks/slice-gate.py`、`template/.claude/hooks/flight-doctor.py`。
 - **文档**：`template/.claude/commands/opsx-propose.md`、`template/.claude/skills/openspec-propose/SKILL.md`、`template/.claude/flight-runner-contract.md`、`template/openspec/schemas/intent-driven/schema.yaml`、`README.md`。
-- **ADR**：新增 `DRAFT-measurements-stay-out-of-plan-files.md`、`DRAFT-unmeasured-deps-need-plan-statement.md`。
+- **ADR**：新增 `0027-measurements-stay-out-of-plan-files.md`、`0028-unmeasured-deps-need-plan-statement.md`。
 - **测试**：新增 4 个测试文件；改 4 个钉着「耗时写回 `slices.json`」的旧测试（`tests/test_slice_gate.py`、`tests/test_baseline_pool.py`、`tests/test_baseline_incremental.py`、`tests/test_slice_gate_baseline_preflight.py`）。
 - **下游**：已安装的仓库跑 `./install.sh --upgrade` 后：
   - 在途 change 不用重跑 baseline，旧的 `gate.full_suite_sec` 仍被读取；

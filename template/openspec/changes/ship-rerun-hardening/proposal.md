@@ -52,7 +52,7 @@ C1 `plan-hygiene`（已合入）让「依赖图未测」必须表态；本 chang
 
 - **代码**：`template/.claude/hooks/slice-gate.py`、`template/.claude/hooks/flight-doctor.py`。
 - **文档**：`template/.claude/commands/pr-ship.md`、`template/.claude/flight-runner-contract.md`、`template/.claude/commands/opsx-propose.md`、`template/.claude/skills/openspec-propose/SKILL.md`、`template/openspec/schemas/intent-driven/schema.yaml`、`README.md`。
-- **ADR**：新增 `DRAFT-inert-paths-declared-and-reconciled.md`、`DRAFT-final-tests-only-rerun-without-graph.md`（后者修订 `DRAFT-final-incremental-by-dependency-anchor` 决策 4 的「没有可用锚点即全量」，原文不改）。
+- **ADR**：新增 `0031-inert-paths-declared-and-reconciled.md`、`0030-final-tests-only-rerun-without-graph.md`（后者修订 `0014-final-incremental-by-dependency-anchor` 决策 4 的「没有可用锚点即全量」，原文不改）。
 - **测试**：新增 5 个测试文件（20 条 scenario 骨架 + 1 条既有行为守卫）。在一次性副本上按 design 做了原型并跑全量：没有旧测试受波及。
 - **契约**：`GATE_TEST_RESULT` 的 `mode` 多一个取值 `tests-only`。按契约只认 `mode == "full"` 的检查不受影响；枚举了全部取值的检查需要补一支。
 - **下游**：已安装的仓库 `./install.sh --upgrade` 后行为不变，直到在 `gate-scope.json` 里写了 `inert`，或出现「上次绿 final 之后只改了测试文件」的重跑。

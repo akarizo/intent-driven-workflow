@@ -23,8 +23,8 @@
   - 铁律 3 / 9：判据由脚本取得；
   - 铁律 5：门禁红不收口；
   - 铁律 10：未配置与简写形态行为不变即回退；
-  - ADR `DRAFT-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D9）；
-  - ADR `DRAFT-test-tiers-unit-baseline-by-audit-probe`：单元层是基线、探针机械判定。本 change 把它推广到多部件、多语言，不推翻（D10）。
+  - ADR `0005-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D9）；
+  - ADR `0013-test-tiers-unit-baseline-by-audit-probe`：单元层是基线、探针机械判定。本 change 把它推广到多部件、多语言，不推翻（D10）。
 
 C4 组件视图（plain Mermaid，沿用先例）：
 
@@ -256,13 +256,13 @@ flowchart LR
 - **阈值**：`UNIT_MAX_SEC` 仍为常量，不开口。
 
 ### D10 与在役 ADR 的关系
-- **`DRAFT-test-tiers-unit-baseline-by-audit-probe`**：
+- **`0013-test-tiers-unit-baseline-by-audit-probe`**：
   - 「单元层是基线」「按路径归层」「区域显式选择」「放行要人类原话」「阈值不开口」全部保留；
   - 本 change 新增部件与两种契约，把「探针只认 pytest」从代价变成可扩展点；
   - 不推翻其任何决定，不 supersede，新 ADR 与它并列在役。
-- **`DRAFT-test-gate-baseline-diff`**：差分仍只靠 pytest junit。非 pytest 部件按退出码判，是该 ADR 已有的降级口径。
-- **`DRAFT-final-incremental-by-dependency-anchor`**：部件形态不走增量，属该 ADR 适用范围外，不 supersede。
-- **新 ADR** `DRAFT-test-tiers-parts-and-runner-contracts`：部件模型、顶层坐标、驱动命令、JUnit 与探针适配器两种契约、金丝雀自检与 sha 锁定。
+- **`0008-test-gate-baseline-diff`**：差分仍只靠 pytest junit。非 pytest 部件按退出码判，是该 ADR 已有的降级口径。
+- **`0014-final-incremental-by-dependency-anchor`**：部件形态不走增量，属该 ADR 适用范围外，不 supersede。
+- **新 ADR** `0015-test-tiers-parts-and-runner-contracts`：部件模型、顶层坐标、驱动命令、JUnit 与探针适配器两种契约、金丝雀自检与 sha 锁定。
 
 ### D11 命名
 - 顶层 `parts`；部件字段 `root` / `test_files` / `unit` / `regions`；层字段 `paths` / `list` / `cmd` / `junit` / `probe`；`probe` 字段 `cmd` / `canary` / `canary_files` / `sha` / `checked`。

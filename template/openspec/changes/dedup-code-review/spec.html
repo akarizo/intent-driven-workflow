@@ -1030,13 +1030,13 @@ REVIEWED_UPTO: 9f8e7d6          # 已被守门审过并通过的最新 commit
       <!-- block:adrs -->
 <p><strong>本次新增（待定号，合并前才分配 NNNN）</strong></p>
 <ul>
-  <li><span class="adr-num">DRAFT</span> <a href="../../adr/DRAFT-review-orchestration-watermark.md">多守门点的 review 编排采用水位线增量模型</a> <span class="adr-status">accepted</span>
+  <li><span class="adr-num">DRAFT</span> <a href="../../adr/0002-review-orchestration-watermark.md">多守门点的 review 编排采用水位线增量模型</a> <span class="adr-status">accepted</span>
     <p>确立四条编排原则：一份代码只被全量审一次；审查状态显式落盘并跨守门点传递；守门点范围由水位线决定而非模型推断；评审员上报范围受模式约束。兜底原则——读不到水位线时一切回退全量审。</p>
   </li>
 </ul>
 <p><strong>既有 in-force（本 change 不改，无冲突）</strong></p>
 <ul>
-  <li><span class="adr-num">DRAFT</span> <a href="../../adr/DRAFT-model-routing-defaults-for-template.md">模板分发的模型路由默认策略</a> <span class="adr-status">accepted</span>
+  <li><span class="adr-num">DRAFT</span> <a href="../../adr/0001-model-routing-defaults-for-template.md">模板分发的模型路由默认策略</a> <span class="adr-status">accepted</span>
     <p>本 change 遵循其第 2 条：<code>code-reviewer</code> 保留 <code>model: inherit</code>，不因本次改动而降级。</p>
   </li>
 </ul>

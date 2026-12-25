@@ -23,7 +23,7 @@
   - `_check_env`：检查命令的运行契约。
 - **约束**：
   - 本仓库没有 CI，final 是唯一的全量关口。
-  - 基线复用 ADR（`DRAFT-baseline-reuse-by-content-fingerprint`）的盲区论证写着「final 跑全量时……会判红。所以最坏是收口多出一条红，不会把红判成绿」。这个前提要被修订。
+  - 基线复用 ADR（`0010-baseline-reuse-by-content-fingerprint`）的盲区论证写着「final 跑全量时……会判红。所以最坏是收口多出一条红，不会把红判成绿」。这个前提要被修订。
   - 本 change 叠在 test-tiers（PR #5）之上，那里的 design 写着「final 按分层运行」。
 
 ## Goals / Non-Goals
@@ -191,5 +191,5 @@
 
 ## Open Questions
 
-- **基线复用 ADR 的盲区论证**：`DRAFT-baseline-reuse-by-content-fingerprint` 依赖「final 跑全量」。它的决定本身（baseline 按内容指纹复用）不变，只是盲区的兜底换成了 D4 的触发条件与 D5 的「锚点失败用例必重跑」。由新 ADR `DRAFT-final-incremental-by-dependency-anchor` 记录这一修订，原 ADR 不改。
+- **基线复用 ADR 的盲区论证**：`0010-baseline-reuse-by-content-fingerprint` 依赖「final 跑全量」。它的决定本身（baseline 按内容指纹复用）不变，只是盲区的兜底换成了 D4 的触发条件与 D5 的「锚点失败用例必重跑」。由新 ADR `0014-final-incremental-by-dependency-anchor` 记录这一修订，原 ADR 不改。
 - **test-tiers 的 final 行为**：test-tiers 的 ADR 写的是「基线只跑单元层」，与本 change 不冲突。它的 design 里「final 按分层全跑单元层」被 D9 改写；该 change 尚未归档，不另立 ADR，记在新 ADR 的 Context 里。

@@ -37,6 +37,6 @@
 
 - **代码**：`template/.claude/hooks/slice-gate.py`（锚点写入、`_tiers_key`、`GLOBAL_FILES`、final 增量选择、lint / preflight 的选测范围核对）、`template/.claude/hooks/spec_html.py`（选测范围小节）。
 - **文档**：`template/openspec/schemas/intent-driven/schema.yaml`、`template/.claude/commands/{opsx-propose,opsx-verify,test-tiers}.md`、`template/.claude/skills/{openspec-propose,openspec-verify-change}/SKILL.md`、`README.md`。
-- **ADR**：新增两份 DRAFT；其一 supersede `DRAFT-final-incremental-by-dependency-anchor` 决策 4 中「分层文件」一项（原文件不改）。
+- **ADR**：新增两份 DRAFT；其一 supersede `0014-final-incremental-by-dependency-anchor` 决策 4 中「分层文件」一项（原文件不改）。
 - **兼容**：锚点格式变化，升级后各仓库第一次 final 全量一次；未配分层、未配选测命令的仓库行为不变。
 - **不在范围**：afa 侧 `tiering_select.py` 的登记表按条目差分、afa 输出范围报告的子命令（afa 自己的 change）；`gate.impacted` 在 final 的退化；baseline / final 侧的范围记录。

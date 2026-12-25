@@ -21,9 +21,9 @@
 - **用户决策（2026-10-28，决策页 Q1–Q5 全取推荐）**：见 proposal。
 - **约束**：
   - 铁律 3 / 9（判据由脚本取得、零 token）、铁律 5（门禁红不收口）、铁律 7（人类审批由机械证据核验）、铁律 10（未配置时行为不变即回退）；
-  - ADR `DRAFT-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D12）；
-  - ADR `DRAFT-test-gate-baseline-diff`：失败用例按基线逐条差分；它否决过「自写插件经 `-p` 加载」做差分（包装脚本会覆写 `PYTHONPATH`）——本 change 的探针不承担差分，并且加载失败有回退（D4、D12）；
-  - ADR `DRAFT-baseline-reuse-by-content-fingerprint`：本 change 在配置了分层时不走复用（D7、D12）。
+  - ADR `0005-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D12）；
+  - ADR `0008-test-gate-baseline-diff`：失败用例按基线逐条差分；它否决过「自写插件经 `-p` 加载」做差分（包装脚本会覆写 `PYTHONPATH`）——本 change 的探针不承担差分，并且加载失败有回退（D4、D12）；
+  - ADR `0010-baseline-reuse-by-content-fingerprint`：本 change 在配置了分层时不走复用（D7、D12）。
 
 C4 组件视图（轻量，`slice-gate.py` 与新脚本 `test-tiers.py`；格式沿用先例 `slice-gate-paired-checks`，plain Mermaid）：
 
@@ -184,8 +184,8 @@ flowchart LR
 - **被测代码能否骗过探针**：测试可以导入 `flight_tier_probe` 改它的状态，属蓄意作弊，评审可见；审计钩子装上后不能卸载。
 - **放行**：D10。
 - **判定不出时**：区域记录缺失 → final 红；分层文件读不出 → lint 红、baseline 停下；重跑取不到耗时 → 按超线算。都是 fail-closed。唯一的降级是探针不可度量时 G10 / G11 只给警告，失败用例差分照常（与非 pytest 全量按退出码判同一取舍）。
-- **与 `DRAFT-test-gate-baseline-diff`**：差分仍只靠 junit；探针只服务 G10 / G11，加载失败时回退保住差分。不 supersede。
-- **与 `DRAFT-baseline-reuse-by-content-fingerprint`**：配置了分层时不复用，是该 ADR 适用范围外的新情形（单元层快、复用会跳过探针）；未配置时复用完全照旧。不 supersede。
+- **与 `0008-test-gate-baseline-diff`**：差分仍只靠 junit；探针只服务 G10 / G11，加载失败时回退保住差分。不 supersede。
+- **与 `0010-baseline-reuse-by-content-fingerprint`**：配置了分层时不复用，是该 ADR 适用范围外的新情形（单元层快、复用会跳过探针）；未配置时复用完全照旧。不 supersede。
 
 ### D13 命名
 - 分层文件 `test-tiers.json`；计划字段 `gate.integration` / `gate.integration_skip`；lint 前缀 `tiers:`。

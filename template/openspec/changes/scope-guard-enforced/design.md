@@ -29,8 +29,8 @@
 - **约束**：
   - 铁律 9：判据由脚本取得；
   - 铁律 10：回退必存在；
-  - 在役 ADR `DRAFT-installer-versioned-with-template` 决策 2：安装器不得交互，新增参数只能可选；
-  - 在役 ADR `DRAFT-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D14）。
+  - 在役 ADR `0007-installer-versioned-with-template` 决策 2：安装器不得交互，新增参数只能可选；
+  - 在役 ADR `0005-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D14）。
 
 C4 组件视图（plain Mermaid，轻量 C4，沿用先例）：
 
@@ -279,5 +279,5 @@ sequenceDiagram
 ## Open Questions
 
 - 无阻塞项。在役 ADR 中，以下决策由本 change 的两份新 ADR 部分 supersede，原文件不改：
-  - `DRAFT-repo-selector-reports-scope-at-plan-time` 的决策 1（可选 → 必有）、2（环境变量）、3（时机）、5（未声明的处理）；决策 7 不变，另加 approve 绑定；
-  - `DRAFT-final-incremental-by-dependency-anchor` 决策 4 的「依赖图从未见过的非 Python 文件」一项（分层文件一项早已由 `DRAFT-tier-file-diffed-by-entry-in-final` 取代）。
+  - `0016-repo-selector-reports-scope-at-plan-time` 的决策 1（可选 → 必有）、2（环境变量）、3（时机）、5（未声明的处理）；决策 7 不变，另加 approve 绑定；
+  - `0014-final-incremental-by-dependency-anchor` 决策 4 的「依赖图从未见过的非 Python 文件」一项（分层文件一项早已由 `0017-tier-file-diffed-by-entry-in-final` 取代）。

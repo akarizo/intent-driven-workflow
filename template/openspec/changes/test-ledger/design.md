@@ -16,11 +16,11 @@
 
 **在役 ADR 与本设计的关系**：
 
-- `DRAFT-baseline-reuse-via-dependency-anchor` / `DRAFT-final-incremental-by-dependency-anchor`：锚点是「可沿用的测试结论」。本设计给锚点条目加一个可选字段 `secs`，不改任何选锚点、判全量的规则。
-- `DRAFT-gate-test-result-handoff-and-runner-contract`：`GATE_TEST_RESULT` 结果文件的字段与含义不变，本设计不加字段。
-- `DRAFT-measurements-stay-out-of-plan-files`：度量不进计划文件。账本在 git common dir，`gate-baseline.json` 只加摘要，`slices.json` 不动。
-- `DRAFT-machine-wide-test-lock`：baseline / final 的测量在独占锁内。账本记下本次的锁状态，供以后判断这份耗时可不可信。
-- `DRAFT-gate-evidence-not-self-reported`：账本与对账由脚本写，不经模型。
+- `0024-baseline-reuse-via-dependency-anchor` / `0014-final-incremental-by-dependency-anchor`：锚点是「可沿用的测试结论」。本设计给锚点条目加一个可选字段 `secs`，不改任何选锚点、判全量的规则。
+- `0025-gate-test-result-handoff-and-runner-contract`：`GATE_TEST_RESULT` 结果文件的字段与含义不变，本设计不加字段。
+- `0027-measurements-stay-out-of-plan-files`：度量不进计划文件。账本在 git common dir，`gate-baseline.json` 只加摘要，`slices.json` 不动。
+- `0029-machine-wide-test-lock`：baseline / final 的测量在独占锁内。账本记下本次的锁状态，供以后判断这份耗时可不可信。
+- `0005-gate-evidence-not-self-reported`：账本与对账由脚本写，不经模型。
 - 没有需要 supersede 的 ADR。
 
 ```

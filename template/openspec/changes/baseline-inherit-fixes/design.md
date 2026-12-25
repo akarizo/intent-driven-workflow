@@ -6,7 +6,7 @@
 
 **全量耗时的现状**（`slice-gate.py`）：
 
-- 读取只经 `suite_sec(change_dir, data)`。取值顺序是 `gate-baseline.json` 顶层的 `full_suite_sec`，再到计划里旧的 `gate.full_suite_sec`（`DRAFT-measurements-stay-out-of-plan-files` 决策 2、3）。
+- 读取只经 `suite_sec(change_dir, data)`。取值顺序是 `gate-baseline.json` 顶层的 `full_suite_sec`，再到计划里旧的 `gate.full_suite_sec`（`0027-measurements-stay-out-of-plan-files` 决策 2、3）。
 - final 的超时上限是 `_g7_timeout`：有全量耗时时取 `max(120, 3 × 全量耗时)`，没有时取 600 秒。
 - baseline 结束时按下面的顺序写 `full_suite_sec`（`_run_baseline` 结尾，约 5207–5214 行）：
 
@@ -62,7 +62,7 @@ final                   超时上限 3 × 131.6 = 394.8s；增量重跑 394.9s �
 | 本 change 旧基线 | `last_sec` → `src.full_suite_sec` → `src.mode == "full"` 时取 `src.test.sec` → `None` |
 | 基线池 | `last_sec` → `src.full_suite_sec` → `src.test.sec`（池条目都是全量） |
 
-- **`last_sec` 仍然排第一**：沿用 `DRAFT-measurements-stay-out-of-plan-files` 决策 2「增量基线沿用上一份的值」。预热写的就是真实全量，排第一能让 /opsx-propose 的常规流程拿到最新测量。
+- **`last_sec` 仍然排第一**：沿用 `0027-measurements-stay-out-of-plan-files` 决策 2「增量基线沿用上一份的值」。预热写的就是真实全量，排第一能让 /opsx-propose 的常规流程拿到最新测量。
 - **判定「是不是增量」**：旧基线看自己的 `mode` 字段。基线池条目没有 `mode`，但按 `_pool_write` 的入池条件（`hit is None`）全是全量，所以按全量处理。
 - **备选**：锚点值优先于 `last_sec`。被否：`last_sec` 来自本 change 自己的测量，比跨 change 的锚点更贴近当前代码树；两者都是真实的全量测量。
 
@@ -112,4 +112,4 @@ final                   超时上限 3 × 131.6 = 394.8s；增量重跑 394.9s �
 ## Open Questions
 
 - 无。两项决策已在 grill-me 定下（2026-11-20）：预热来源按 git 最后提交时间；旧锚点留空、退到 600 秒。
-- 与在役 ADR 一致：`DRAFT-measurements-stay-out-of-plan-files` 规定增量基线沿用上一份的值、读取经 `suite_sec`，本 change 两条都沿用，不需要 supersede。
+- 与在役 ADR 一致：`0027-measurements-stay-out-of-plan-files` 规定增量基线沿用上一份的值、读取经 `suite_sec`，本 change 两条都沿用，不需要 supersede。

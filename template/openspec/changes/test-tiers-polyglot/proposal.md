@@ -69,7 +69,7 @@
 - `template/.claude/hooks/test-tiers.py`：新增 `run`、`canary` 子命令；`probe` / `check` / `render` 扩展。
 - 文档：`template/.claude/commands/test-tiers.md`、`schema.yaml`、`opsx-propose` 命令与 `openspec-propose` skill、`README.md`、`template/CLAUDE.md.snippet`。
 - 测试：新增 `tests/test_tiers_parts_plan.py`、`tests/test_tiers_parts_runner.py`、`tests/test_tiers_parts_gate.py`、`tests/test_tiers_parts_cli.py`、`tests/test_tiers_parts_docs.py`；既有测试不改。
-- ADR：新增 `DRAFT-test-tiers-parts-and-runner-contracts`。`DRAFT-test-tiers-unit-baseline-by-audit-probe` 继续有效，不 supersede（关系见 design D10）。
+- ADR：新增 `0015-test-tiers-parts-and-runner-contracts`。`0013-test-tiers-unit-baseline-by-audit-probe` 继续有效，不 supersede（关系见 design D10）。
 - 兼容：
   - 没有分层文件、或用简写形态的仓库，lint / gate / baseline / final / preflight 的行为与输出不变；
   - 包括 `plan_sha`、增量 final、`gate-baseline.json` 的键。

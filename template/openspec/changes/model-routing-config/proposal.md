@@ -31,7 +31,7 @@
   - `/opsx-propose`：tasks 阶段运行 `pin`。
   - `/pr-ship`、`/opsx-archive`、`/claudemd-standardize`、`/opsx-bulk-apply`、legacy 逐 task 模式：派发都改用 `model-routing.py get <键>`，补上 bulk 与 legacy 漏写的 `model`。
 - **铁律 11 改写**（根 `CLAUDE.md` 与 `template/CLAUDE.md.snippet`）：执行层按派发用途从配置显式路由，只写模型名；规划期产出只来自主会话或 fork，不进路由配置，规划类命令与 skill 不写 `model` / `effort`。README、`docs/WORKFLOW_zh.md`、`install.sh` 说明同步。
-- **新 ADR**：取代 `DRAFT-model-routing-defaults-for-template` 决策第 2 条中的「需推理的 subagent 保留 inherit」。
+- **新 ADR**：取代 `0001-model-routing-defaults-for-template` 决策第 2 条中的「需推理的 subagent 保留 inherit」。
 - **BREAKING（下游行为）**：没有配置文件的下游仓库，执行体与评审员从「随会话主模型」改为固定 opus · high（Q1-A）。旧 change 起飞前要先 `pin`，并重新批准一次（Q5-A）。
 
 ## Capabilities

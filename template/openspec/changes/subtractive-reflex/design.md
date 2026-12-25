@@ -129,4 +129,4 @@ ponytail 最硬的一点是**先证尺子再花钱**：`benchmarks/agentic/run.p
 1. **先搜已有是否需要机械执行器**：本次只做提示层。观察判据——连续 3 个切片被 `code-reviewer` 报「重复实现」，则立 change 做 `PreToolUse` 预搜注入（替模型搜好摆在面前，而不是要求它自述搜过了；自述违反"判据禁自证"）。
 2. **`phase-gate.py` 悬空注册**（旁枝，不在本 change 范围）：主仓 `.claude/settings.json:7` 注册了 `template/.claude/hooks/phase-gate.py`，该文件在 main 上不存在，`template/.claude/hooks/hooks.json` 也无此条，hooks 目录里找不到任何 explore 阶段闸门实现。注册包了存在性保护故静默放行、无害，但 PR #30 标题里的「explore 阶段闸门」在 main 上没有落地物。建议单开 change 查清是"未落地"还是"落在别处"。
 3. **`openspec instructions` 的 schema 告警**（旁枝）：本仓 schema `intent-driven` 的 rules 里引用了不存在的 artifact id `spec`（有效值为 adr / design / proposal / specs / tasks），每次 `openspec instructions` 都会打一行 `Unknown artifact ID in rules: "spec"`。不影响工件生成，但属噪音，可并入下次 schema 维护。
-4. **in-force ADR 是否需要 supersede**：`DRAFT-gate-evidence-not-self-reported`（门禁判据不得由被门禁方提供）与本 change 同向，本 ADR 是其在"外部能力吸收"方向上的补充，**不 supersede**，只在关联里互指。
+4. **in-force ADR 是否需要 supersede**：`0005-gate-evidence-not-self-reported`（门禁判据不得由被门禁方提供）与本 change 同向，本 ADR 是其在"外部能力吸收"方向上的补充，**不 supersede**，只在关联里互指。

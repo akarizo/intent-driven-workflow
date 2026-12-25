@@ -21,8 +21,8 @@
 
 在役 ADR：
 
-- `DRAFT-model-routing-defaults-for-template`：第 2 条「需推理的 subagent 保留 inherit」与本 change 冲突，由新 ADR 取代这一条；第 1、3、4 条仍在役（`CLAUDE_CODE_SUBAGENT_MODEL=sonnet` 兜底、主会话低推理命令只做软引导、纪律下发到 snippet）。
-- `DRAFT-apply-as-flight` 等 ADR 不涉及模型取值，不冲突。
+- `0001-model-routing-defaults-for-template`：第 2 条「需推理的 subagent 保留 inherit」与本 change 冲突，由新 ADR 取代这一条；第 1、3、4 条仍在役（`CLAUDE_CODE_SUBAGENT_MODEL=sonnet` 兜底、主会话低推理命令只做软引导、纪律下发到 snippet）。
+- `0004-apply-as-flight` 等 ADR 不涉及模型取值，不冲突。
 
 ## Goals / Non-Goals
 

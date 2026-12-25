@@ -5,7 +5,7 @@
 1. **主会话长上下文**——44% 的 prompt 量发生在 >200k 上下文。主会话用 `[1m]` 变体是刻意保留的合理默认（1M 无加价、长任务不被 200k 硬切），但代价是失去 200k autocompact 的自动兜底——会话可自然涨到 400–554k，上下文闸门完全落到人工纪律上；而当前缺这套纪律：不主动 compact、挂机会话不重启（`model` 配置不热更新）、马拉松 subagent（实测单个 688 消息/344k ctx/1.15 亿 cache reads）。
 2. **Model 路由段的描述错误**——现有 `CLAUDE.md.snippet` 的路由段暗示「派发时给 subagent 传 `model: opus` 升级」，但官方 code.claude.com/docs sub-agents 已核实 `CLAUDE_CODE_SUBAGENT_MODEL` env var 优先级最高、压过 Task 显式 `model` 参数，锁 sonnet 后传参无效。这是一条会导致返工的死条款。
 
-当前唯一 in-force ADR 是 `DRAFT-model-routing-defaults-for-template.md`（accepted，未被 supersede）。本变更是对其第 4 条「路由纪律下发」的**描述精化**（把 env 优先级写对）+ 新增一段上下文纪律，未改变其三层策略架构，因此不需要新 ADR supersede。
+当前唯一 in-force ADR 是 `0001-model-routing-defaults-for-template.md`（accepted，未被 supersede）。本变更是对其第 4 条「路由纪律下发」的**描述精化**（把 env 优先级写对）+ 新增一段上下文纪律，未改变其三层策略架构，因此不需要新 ADR supersede。
 
 ## Goals / Non-Goals
 

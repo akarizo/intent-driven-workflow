@@ -48,7 +48,7 @@
 - **代码**：`template/.claude/hooks/spec_html.py`。
 - **模板**：`template/.claude/skills/spec-html-render/templates/spec.html.tmpl`（新增一个空的 `glossary` 块，默认不显示）。
 - **文档**：`template/.claude/skills/grill-me/SKILL.md`、`template/.claude/skills/spec-html-render/SKILL.md`、`template/openspec/schemas/intent-driven/schema.yaml`、`README.md`。
-- **ADR**：新增 `template/openspec/adr/DRAFT-domain-glossary-in-openspec.md`。
+- **ADR**：新增 `template/openspec/adr/0026-domain-glossary-in-openspec.md`。
 - **测试**：新增 `tests/test_spec_html_glossary.py`、`tests/test_glossary_docs.py`；钉住 schema / README / 审批面板文本的现有测试不改，须保持绿。
 - **下游**：已安装的仓库跑 `./install.sh --upgrade` 拿到新 skill 与 schema；`install.sh` 不改。
 - **顺带发现（不在本 change 范围）**：`template/openspec/config.yaml` 的 rules 用了键 `spec`，schema 的工件 id 是 `specs`，`openspec instructions` 每次都报 `Unknown artifact ID in rules: "spec"`，`gherkin-authoring` 这条规则从未生效。

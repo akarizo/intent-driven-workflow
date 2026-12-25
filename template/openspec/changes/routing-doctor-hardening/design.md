@@ -161,5 +161,5 @@
   - 11 键全写显式值；
   - 说明用每键 `desc`。
 - 与在役 ADR 一致：
-  - `DRAFT-execution-routing-by-config` 规定执行层路由由配置驱动、缺键走内建默认，本 change 只让配置文件默认存在，不改这一语义；
-  - `DRAFT-mechanical-commands-run-in-isolated-subagent` 不受影响。
+  - `0043-execution-routing-by-config` 规定执行层路由由配置驱动、缺键走内建默认，本 change 只让配置文件默认存在，不改这一语义；
+  - `0044-mechanical-commands-run-in-isolated-subagent` 不受影响。

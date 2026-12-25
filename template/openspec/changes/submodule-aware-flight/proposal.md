@@ -69,7 +69,7 @@
   - 新增夹具 `tests/submodule_helpers.py`（父仓 + 本地子仓 + change 家 + 隔离 worktree）。
   - 新增 `tests/test_submodule_gate.py`、`tests/test_submodule_sync.py`、`tests/test_submodule_merge.py`、`tests/test_submodule_docs.py`。
   - 既有用例 `test_integrator_agent_contract` 断言正文含 `git merge`，S4 须保留该措辞。
-- **ADR**：新增 `DRAFT-submodule-slices-borrow-home-worktree`。它不取代现行决策，补充 `DRAFT-apply-as-flight` 的原则 3（确定性调度）。
+- **ADR**：新增 `0020-submodule-slices-borrow-home-worktree`。它不取代现行决策，补充 `0004-apply-as-flight` 的原则 3（确定性调度）。
 - **已装仓库**：
   - 无 submodule 的仓库零变化。
   - 含 submodule 的仓库升级后可以飞行：在飞的 change 用的是自己分支里的旧 `.claude`，不受影响。

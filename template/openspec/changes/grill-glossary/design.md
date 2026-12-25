@@ -14,7 +14,7 @@
 - **Q3 写入**：定下即写；当前分支是默认分支时先列出、问过再写。
 - **Q4 检查**：spec.html 列出避用词命中，只提示。
 
-**在役 ADR**：没有约束术语或 `grill-me` 的 ADR。`DRAFT-repo-selector-reports-scope-at-plan-time` 决策 6 的「审批页可见、由人放行」与本设计的 D5 同一思路；`DRAFT-memory-as-fifth-resident-carrier` 的「软判断只提醒、不阻断」与 D5 一致。本设计不偏离任何在役 ADR。
+**在役 ADR**：没有约束术语或 `grill-me` 的 ADR。`0016-repo-selector-reports-scope-at-plan-time` 决策 6 的「审批页可见、由人放行」与本设计的 D5 同一思路；`0003-memory-as-fifth-resident-carrier` 的「软判断只提醒、不阻断」与 D5 一致。本设计不偏离任何在役 ADR。
 
 ```
 C4 · 容器图（轻量 C4 风格；★ 新增，◆ 修改）

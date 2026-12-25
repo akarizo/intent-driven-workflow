@@ -28,7 +28,7 @@ LOW 6 条：
 - 文档漏写一条复用条件；
 - 池的保留与容错没有测试。
 
-本仓没有账本，#65 用「账本有无 takeoff」决定 preflight 是否按内容判过期，这里要改用本仓自己的起飞事实（ADR `DRAFT-workflow-edition-repo` 第 3 条：依赖插件的部分在本仓重新设计）。
+本仓没有账本，#65 用「账本有无 takeoff」决定 preflight 是否按内容判过期，这里要改用本仓自己的起飞事实（ADR `0009-workflow-edition-repo` 第 3 条：依赖插件的部分在本仓重新设计）。
 
 用户决策（2026-10-15，会话内逐项问答，代替 grill-me 访谈）：
 - 移植 #65；
@@ -83,8 +83,8 @@ LOW 6 条：
   - 新增 `tests/test_baseline_incremental.py`、`tests/test_baseline_pool.py`、`tests/test_baseline_skip.py`、`tests/test_baseline_incremental_docs.py`；
   - `tests/test_slice_gate.py` 里对 verify 的完全相等断言放宽为只比 `exit`，对 lint 的完全相等断言放宽为只比 `exit` 与 `lines`。
 - ADR：
-  - 新增 `DRAFT-baseline-reuse-by-content-fingerprint`、`DRAFT-baseline-verify-derived-from-full-suite`；
-  - `DRAFT-test-gate-baseline-diff` 继续有效，不 supersede。
+  - 新增 `0010-baseline-reuse-by-content-fingerprint`、`0011-baseline-verify-derived-from-full-suite`；
+  - `0008-test-gate-baseline-diff` 继续有效，不 supersede。
 - 兼容：
   - 旧格式 `gate-baseline.json`（没有 `snapshot`）不作候选，preflight 对它保持原四项校验；
   - `--full` 恒等于旧行为；

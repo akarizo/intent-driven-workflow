@@ -60,7 +60,7 @@ final 每次都全量跑 `gate.test` 和每项 `gate.checks`，没有任何增�
 - **新存储**：`<git common dir>/flight-anchors/`（锚点池）与 `<git common dir>/flight-final/<change>.json`（同树沿用的 final 记录），都不入库。
 - **测试**：`tests/test_final_guard.py`、`tests/test_final_deps.py`、`tests/test_final_incremental.py`、`tests/test_final_reuse.py`、`tests/test_final_checks_env.py`、`tests/test_final_impacted.py`、`tests/test_final_tiers.py`、`tests/test_incremental_final_docs.py`。
 - **文档**：`template/.claude/commands/pr-ship.md`、`opsx-verify.md`、`opsx-apply.md`、同名 skill、`template/openspec/schemas/intent-driven/schema.yaml`、`README.md`。
-- **ADR**：新增 `DRAFT-final-incremental-by-dependency-anchor.md`，修订基线复用 ADR 里「final 跑全量兜底」的安全论证前提（原 ADR 不改）。
+- **ADR**：新增 `0014-final-incremental-by-dependency-anchor.md`，修订基线复用 ADR 里「final 跑全量兜底」的安全论证前提（原 ADR 不改）。
 - **兼容**：
   - 旧的 `gate-baseline.json` 没有 `failed_nodes`：带预存红时第一次 final 走全量。
   - 锚点池为空时第一次 final 走全量，跑完即有锚点。

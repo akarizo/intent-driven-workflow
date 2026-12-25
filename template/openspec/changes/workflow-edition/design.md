@@ -15,7 +15,7 @@
 - #49 之后，判定器共用函数里的通用改动只有 #60 的覆盖率判红一处；
 - #48 版测试相对 v2.0 只改了 3 个已有用例（合回派发、propose 基线段落、安装器 `run_install` 辅助函数），没有删除 v2.0 的用例。
 
-**在役 ADR**（本仓 `openspec/adr/`，无 supersede 链断裂）：`DRAFT-apply-as-flight`（调度用确定性脚本、门禁 JSON 决定重试一次或 blocked、评判用机械门禁、测试运行由 hook 留痕）与 `DRAFT-gate-evidence-not-self-reported`（真值源只认转录 / 文件系统 / git / hook；人类批准证据 = 转录里的人类消息）。本设计的每一项都在这两份的框架内：P1 收紧「重试一次或 blocked」的执行，P3 / P5 加强机械门禁，起飞批准不动。
+**在役 ADR**（本仓 `openspec/adr/`，无 supersede 链断裂）：`0004-apply-as-flight`（调度用确定性脚本、门禁 JSON 决定重试一次或 blocked、评判用机械门禁、测试运行由 hook 留痕）与 `0005-gate-evidence-not-self-reported`（真值源只认转录 / 文件系统 / git / hook；人类批准证据 = 转录里的人类消息）。本设计的每一项都在这两份的框架内：P1 收紧「重试一次或 blocked」的执行，P3 / P5 加强机械门禁，起飞批准不动。
 
 ```mermaid
 flowchart LR
@@ -75,7 +75,7 @@ flowchart LR
 ### D4 安装器：缺省地址改本仓，其余按原仓终版
 
 - `REPO_URL` 缺省 `https://github.com/akarizo/intent-driven-workflow`；`IDT_BRANCH` 缺省 `main`；
-- pipe 模式按原仓 #38 的终版（引导 + 交接，契约见带入的 `DRAFT-installer-versioned-with-template`），不含原仓 #49 的「退役 hook 注册移除」与 #51 的「已迁入插件」清单（这些文件在本仓仍在用）；
+- pipe 模式按原仓 #38 的终版（引导 + 交接，契约见带入的 `0007-installer-versioned-with-template`），不含原仓 #49 的「退役 hook 注册移除」与 #51 的「已迁入插件」清单（这些文件在本仓仍在用）；
 - 升级保留 `settings.json` 与补缺键（#35 #36）、种子清单与误拷清单（#55）；
 - **Mod 版退场**（本仓新增）：读目标 `settings.json`，`enabledPlugins["flight@intent-driven"] is true` 时打印警告与两条卸载命令（命令已在 Claude Code 2.1.300 用 `--help` 核过）；列出存在的 `.claude/hooks/ledger.py`、`plan_fp.py`。只提示不执行：`settings.json` 是用户数据，安装器的一贯做法是不替用户删。Mod 版安装器移除过的三条 hook 注册，由现有的按命令串合并自然补回，用测试钉住。
 
@@ -109,7 +109,7 @@ sequenceDiagram
 ## Risks / Trade-offs
 
 - [#48 版 `slice-gate.py` 做减法时误删共用逻辑] → 删除清单按函数列在 D2；保留的 65 条既有与摘取用例全绿；独立评审逐项核对删除清单。
-- [两个版本长期分叉，通用修复要双向搬] → `DRAFT-workflow-edition-repo` 写明「按需摘取、proposal 写明来源 PR / commit」；本 change 的 proposal 即为样例。
+- [两个版本长期分叉，通用修复要双向搬] → `0009-workflow-edition-repo` 写明「按需摘取、proposal 写明来源 PR / commit」；本 change 的 proposal 即为样例。
 - [下游从 Mod 版切换后插件仍启用，继续拦截 `/opsx-apply`] → 安装器醒目提示 + README 切换步骤；不自动卸载（D4）。
 - [原仓 README 不提本仓，用户找不到 Workflow 版] → 原仓不动是用户的约束；本仓 README 写明关系。是否在原仓加一行指引留作 Open Question。
 - [git < 2.38 时 `/pr-ship` 的 `merge-tree --write-tree` 不可用] → 命令文档写明版本要求；退出码非 0 / 1 时报告错误并停下，不会误判为无冲突。

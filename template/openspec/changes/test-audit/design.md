@@ -12,12 +12,12 @@
 
 **在役 ADR（约束本设计）**：
 
-- `DRAFT-test-tiers-unit-baseline-by-audit-probe`：两层、按路径归层、纯度与耗时由探针判、放行要人类原话。体检不新造判据，纯度只认探针记录。
-- `DRAFT-time-budgets-ratchet-on-ledger`：预算写在分层文件、放行有边界、集成层棘轮。本设计不改门禁的处置，只在门禁之外多一个「离标准多远」的读数。
-- `DRAFT-test-ledger-outside-repo-follows-anchors`：账本在 git common dir、不入库、只报告。体检读它，不写它。
-- `DRAFT-machine-wide-test-lock`：跑测试要取锁。体检不跑测试，不取锁；复测用的 `probe` 已经持独占锁。
-- `DRAFT-gate-evidence-not-self-reported`：结论由脚本给。整改护栏由脚本对着 git 改动核对。
-- `DRAFT-measurements-stay-out-of-plan-files`：测量不进计划文件。体检存档写到调用方指定的路径（建议临时目录或 `openspec/superpower/`），不写计划文件。
+- `0013-test-tiers-unit-baseline-by-audit-probe`：两层、按路径归层、纯度与耗时由探针判、放行要人类原话。体检不新造判据，纯度只认探针记录。
+- `0036-time-budgets-ratchet-on-ledger`：预算写在分层文件、放行有边界、集成层棘轮。本设计不改门禁的处置，只在门禁之外多一个「离标准多远」的读数。
+- `0032-test-ledger-outside-repo-follows-anchors`：账本在 git common dir、不入库、只报告。体检读它，不写它。
+- `0029-machine-wide-test-lock`：跑测试要取锁。体检不跑测试，不取锁；复测用的 `probe` 已经持独占锁。
+- `0005-gate-evidence-not-self-reported`：结论由脚本给。整改护栏由脚本对着 git 改动核对。
+- `0027-measurements-stay-out-of-plan-files`：测量不进计划文件。体检存档写到调用方指定的路径（建议临时目录或 `openspec/superpower/`），不写计划文件。
 
 **容器图（C4 第二层，ASCII）**：
 
@@ -130,7 +130,7 @@
 - **体检比门禁严的两处**：集成层老债（G13 只警告）与区域总量超预算（G14 只警告）在体检里都是不合规。门禁回答「这次变更有没有变坏」，体检回答「离标准多远」。
 - **缺 GWT 只计数**：直接调 `slice-gate.py` 的 `gwt_violations`，只取条数。
 
-### D6 · 整改分三条轨道，由去向决定（ADR 草案 `DRAFT-test-remediation-tracks`）
+### D6 · 整改分三条轨道，由去向决定（ADR 草案 `0041-test-remediation-tracks`）
 
 | 去向 | 做什么 | 轨道 | 怎么保证不越界 |
 |---|---|---|---|

@@ -13,7 +13,7 @@
 
 - Workflow 脚本的 `agent()` 没有轮次参数（只有 label / phase / schema / model / effort / isolation / agentType），上限只能来自 agent 定义文件的 frontmatter。
 - 自举飞行（`useAgentTypes: false`）时执行体是默认 subagent，先读定义文件再干活，frontmatter 的 `maxTurns` 不生效。本仓自己的飞行因此没有轮次上限，这一点本 change 不改。
-- 现行 ADR：`DRAFT-measurements-stay-out-of-plan-files`（脚本不写计划文件）、`DRAFT-gate-evidence-not-self-reported`（判据不由被门禁方提供）、`DRAFT-post-merge-cleanup-by-tiered-script`（铁律 6 的例外要成文，新增本地状态要登记清理规则或写明保留）、`DRAFT-submodule-slices-borrow-home-worktree`（临时 worktree 的子仓是从 change 家借出的 linked worktree）。
+- 现行 ADR：`0027-measurements-stay-out-of-plan-files`（脚本不写计划文件）、`0005-gate-evidence-not-self-reported`（判据不由被门禁方提供）、`0022-post-merge-cleanup-by-tiered-script`（铁律 6 的例外要成文，新增本地状态要登记清理规则或写明保留）、`0020-submodule-slices-borrow-home-worktree`（临时 worktree 的子仓是从 change 家借出的 linked worktree）。
 
 ### 调查一：afa「每片都报无 evidence.log」的直接原因
 
@@ -103,7 +103,7 @@
 
 为什么在基线 commit 上数：飞行中实现会往 owns 里加文件，在 HEAD 上数的话，同一片在起飞时是标准档、续飞时变成大片档，计划没变结论却变了。基线 commit 在一次飞行里是固定的；中途补 owns 会改计划、本来就要重新批准。
 
-否决「lint 把档位写进 `slices.json`」（方案页的草案）：`DRAFT-measurements-stay-out-of-plan-files` 刚定下脚本不写计划文件，写了会让批准过期；把字段设成必填则所有在途计划都会红。
+否决「lint 把档位写进 `slices.json`」（方案页的草案）：`0027-measurements-stay-out-of-plan-files` 刚定下脚本不写计划文件，写了会让批准过期；把字段设成必填则所有在途计划都会红。
 
 ### D4 工作流按档位选定义文件
 
@@ -153,7 +153,7 @@
 
 输出在有回收时多一个 `reaped: [路径…]`；没有回收时不出现这个键（`tests/test_submodule_merge.py` 有整体相等的断言）。
 
-「执行后不丢未落地内容」的论证（`DRAFT-post-merge-cleanup-by-tiered-script` 要求新增的自动清理附带）：
+「执行后不丢未落地内容」的论证（`0022-post-merge-cleanup-by-tiered-script` 要求新增的自动清理附带）：
 
 - 提交：HEAD 在刚合入的集合里，已是 change 分支的祖先。
 - 飞行记录：`timeline.md` / `gate-report.md` 的内容由工作流经 `record --json` 用门禁 JSON 原文重写到分支（`opsx-apply.js` 已如此）；`evidence.log` 的真值在共用目录（D6）。
@@ -205,4 +205,4 @@
 2. **`no_rows` 在临时 worktree 里按原意判红，还是首版先降为警告？** 本设计判红（它是现有规则，只是以前没生效）。
 3. **回收时是否顺手 `git branch -d` 临时分支？** 本设计删（只删已合入的；失败留着并警告）。不删的话一次九片的飞行会留下九条 `worktree-wf_*` 分支，等 `/clean-after-merged`。
 4. **重新起飞时要不要自动接上一次飞行的快照？** 本 change 不做（Non-Goals）。若要做，需要先定「怎样区分可接续的快照与废弃尝试的残留」。
-5. 现行 ADR 需要补充的一处：`DRAFT-post-merge-cleanup-by-tiered-script` 第 3 条说 `/clean-after-merged` 的 safe 档是铁律 6 的「唯一例外」。本 change 增加第二个例外，由新 ADR `DRAFT-slice-worktrees-reaped-after-merge` 记录；原 ADR 其余各条照旧有效，不整体取代。
+5. 现行 ADR 需要补充的一处：`0022-post-merge-cleanup-by-tiered-script` 第 3 条说 `/clean-after-merged` 的 safe 档是铁律 6 的「唯一例外」。本 change 增加第二个例外，由新 ADR `0035-slice-worktrees-reaped-after-merge` 记录；原 ADR 其余各条照旧有效，不整体取代。

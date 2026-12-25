@@ -13,8 +13,8 @@
 - **约束**：
   - 铁律 9：判据由脚本取得——触发项来自选测命令的输出，lint 核对键，不靠模型转述；
   - 铁律 10：未配分层、未配选测命令时行为不变；
-  - 在役 ADR `DRAFT-final-incremental-by-dependency-anchor` 决策 4 写明「分层文件变动 → 全量」：本 change 由新 ADR 只 supersede 这一项（D1–D4），原文件不改；
-  - 在役 ADR `DRAFT-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D10）。
+  - 在役 ADR `0014-final-incremental-by-dependency-anchor` 决策 4 写明「分层文件变动 → 全量」：本 change 由新 ADR 只 supersede 这一项（D1–D4），原文件不改；
+  - 在役 ADR `0005-gate-evidence-not-self-reported`：新门禁先回答「判据从哪来、谁能伪造」（D10）。
 
 C4 组件视图（plain Mermaid，沿用先例）：
 
@@ -128,4 +128,4 @@ flowchart LR
 
 ## Open Questions
 
-- 无阻塞项。在役 ADR `DRAFT-final-incremental-by-dependency-anchor` 决策 4 的「分层文件」一项由本 change 的新 ADR supersede，原文件不改。
+- 无阻塞项。在役 ADR `0014-final-incremental-by-dependency-anchor` 决策 4 的「分层文件」一项由本 change 的新 ADR supersede，原文件不改。

@@ -39,4 +39,4 @@ C3（`mechanical-command-layer`，#28）把 `/clean-after-merged` 改成在 fork
 - `install.sh`：补救提示一行。
 - `README.md`：路由一节补一句 doctor 会报漂移。
 - 测试：新增 `tests/test_routing_followups.py`；改 `tests/test_install_routing.py`、`tests/test_fork_commands_docs.py`、`tests/test_routing_frontmatter.py`。
-- ADR 不动：`DRAFT-mechanical-commands-run-in-isolated-subagent` 的措辞问题只能 supersede，不在本 change 范围。
+- ADR 不动：`0044-mechanical-commands-run-in-isolated-subagent` 的措辞问题只能 supersede，不在本 change 范围。

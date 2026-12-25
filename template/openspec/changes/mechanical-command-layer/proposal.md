@@ -32,7 +32,7 @@ C3 原定在机械命令的 frontmatter 写 `model: sonnet`，让主会话跑这
   - 命令与 skill 里不再出现 `/model sonnet` 建议；
   - 本仓库（自举）的路由配置不覆盖 fork 命令的键，模板里的 frontmatter 与内建默认一致。
 - **文档**：README 路由表与 `docs/WORKFLOW_zh.md` 的键清单登记 `cleanup.runner` 和 `frontmatter` 子命令。
-- **新 ADR**：`DRAFT-mechanical-commands-run-in-isolated-subagent`，部分取代 `DRAFT-execution-routing-by-config` 决策第 1 条里的键清单（10 → 11）。
+- **新 ADR**：`0044-mechanical-commands-run-in-isolated-subagent`，部分取代 `0043-execution-routing-by-config` 决策第 1 条里的键清单（10 → 11）。
 
 ## Capabilities
 
@@ -45,7 +45,7 @@ C3 原定在机械命令的 frontmatter 写 `model: sonnet`，让主会话跑这
 
 ## Impact
 
-- **新增**：`tests/test_routing_frontmatter.py`、`tests/test_install_routing.py`、`tests/test_fork_commands_docs.py`、`openspec/adr/DRAFT-mechanical-commands-run-in-isolated-subagent.md`。
+- **新增**：`tests/test_routing_frontmatter.py`、`tests/test_install_routing.py`、`tests/test_fork_commands_docs.py`、`openspec/adr/0044-mechanical-commands-run-in-isolated-subagent.md`。
 - **修改**：
   - `template/.claude/hooks/model-routing.py`（注册表、新子命令）、`tests/test_model_routing.py`（键数 10 → 11）；
   - `install.sh`（末尾重渲）；

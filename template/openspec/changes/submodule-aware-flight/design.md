@@ -24,8 +24,8 @@ afa（2026-11-07）实测了三处失败（proposal 第 1–3 条）。本会话
   - `worktree list --porcelain` 能按 `branch refs/heads/<B>` 定位家。
 
 在役 ADR：
-- `DRAFT-apply-as-flight`：五原则。本设计不改原则，只让原则 2（所有权）、3（确定性调度）、4（机械门禁）在多仓下成立。
-- `DRAFT-gate-evidence-not-self-reported`：门禁证据不靠自述。gitlink 展开同样是机械判定。
+- `0004-apply-as-flight`：五原则。本设计不改原则，只让原则 2（所有权）、3（确定性调度）、4（机械门禁）在多仓下成立。
+- `0005-gate-evidence-not-self-reported`：门禁证据不靠自述。gitlink 展开同样是机械判定。
 
 ## Goals / Non-Goals
 
@@ -163,5 +163,5 @@ S1–S3 都改 `slice-gate.py`，只能串行；S3 的端到端场景依赖 S1�
 
 ## Open Questions
 
-- 无须 supersede 的在役 ADR。新增 `DRAFT-submodule-slices-borrow-home-worktree`，作为 `DRAFT-apply-as-flight` 原则 3 在多仓下的补充。
+- 无须 supersede 的在役 ADR。新增 `0020-submodule-slices-borrow-home-worktree`，作为 `0004-apply-as-flight` 原则 3 在多仓下的补充。
 - Claude Code 对含 submodule 的隔离 worktree 如何清扫，以及执行体 `git -C <P>` 是否被隔离检查放行，这两点只能在真实会话里验证（见 Risks）。

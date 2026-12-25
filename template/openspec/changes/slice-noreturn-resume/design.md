@@ -17,7 +17,7 @@ agent(executorPrompt(s)) ──r──▶ r && !r.ok ? agent(executorPrompt(s, r
 - 官方文档（code.claude.com/docs/en/hooks · sub-agents · workflows，2026-10-08 核实）：子 agent 内的 PostToolUse 输入带 `agent_id` / `agent_type`；`additionalContext` 可注入；**没有任何字段暴露当前轮次**；`maxTurns` 按 API 往返计；`agent()` 在 API 死亡时解析为 null，撞 maxTurns 的解析值文档未写（本机实测为 null）。
 - 已在跑的 hook（`test-evidence.py`、`stop-gate.py`）证明：hook 会在 Workflow 子 agent 内触发，payload 的 `cwd` 指向该 agent 的 worktree，可靠 `.openspec-slice` 标记定位切片。
 
-在役 ADR：`DRAFT-apply-as-flight`（调度用确定性脚本、门禁 JSON 决定重试一次或 blocked、评判用机械门禁）与 `DRAFT-gate-evidence-not-self-reported`（真值源只认转录 / 文件系统 / git / hook 留痕；hook 自身异常 fail-open）。本设计的快照落在 git、由 hook 产生、恢复由脚本判定，与两者一致。
+在役 ADR：`0004-apply-as-flight`（调度用确定性脚本、门禁 JSON 决定重试一次或 blocked、评判用机械门禁）与 `0005-gate-evidence-not-self-reported`（真值源只认转录 / 文件系统 / git / hook 留痕；hook 自身异常 fail-open）。本设计的快照落在 git、由 hook 产生、恢复由脚本判定，与两者一致。
 
 ## Goals / Non-Goals
 
@@ -120,5 +120,5 @@ Agent 回退路径语义一致（铁律 10）：执行体回报里没有门禁 J
 
 ## Open Questions
 
-- `DRAFT-apply-as-flight` 的 Consequences 写有"执行体受 maxTurns 与所有权双重约束，超预算即 blocked"。本 change 后超预算先重派一次。这是后果描述而非决策条款，本设计**不提议 supersede**；若你认为需要，adr 步骤可补一条 superseding ADR。
+- `0004-apply-as-flight` 的 Consequences 写有"执行体受 maxTurns 与所有权双重约束，超预算即 blocked"。本 change 后超预算先重派一次。这是后果描述而非决策条款，本设计**不提议 supersede**；若你认为需要，adr 步骤可补一条 superseding ADR。
 - 若合入后仍见大量"重派后仍未返回"，再评估按轮次预算提前收尾（需官方暴露轮次字段或可靠近似）或切片规模 lint。

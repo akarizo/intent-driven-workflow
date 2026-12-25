@@ -1,6 +1,6 @@
 ## Context
 
-现行 in-force ADR `DRAFT-apply-as-flight` 已确立「机械门禁 + 评审离路径 + 一次批量修复 + final」。本 change 不改这条主线，只补它收口处漏掉的一环：**draft / ready 是一个门禁结论，却没有门禁脚本来下**。不需要新 ADR。
+现行 in-force ADR `0004-apply-as-flight` 已确立「机械门禁 + 评审离路径 + 一次批量修复 + final」。本 change 不改这条主线，只补它收口处漏掉的一环：**draft / ready 是一个门禁结论，却没有门禁脚本来下**。不需要新 ADR。
 
 ## Decisions
 

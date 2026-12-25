@@ -37,7 +37,7 @@
   - `openspec/` 只下发种子清单，列出疑似旧版误拷的本库开发工件（不代删）；
   - 目标项目已启用 `flight@intent-driven` 插件时醒目提示并打印卸载命令（不代执行）；列出 Mod 版遗留的 `.claude/hooks/ledger.py`、`plan_fp.py` 可手动删除。
 - **README**：仓库名与安装地址改为本仓；新增「安装指定版本」「与 Mod 版的关系 / 从 Mod 版切换」两段。
-- **ADR**：新增 `DRAFT-workflow-edition-repo`；原样带入原仓两份通用 ADR：`DRAFT-installer-versioned-with-template`、`DRAFT-test-gate-baseline-diff`。
+- **ADR**：新增 `0009-workflow-edition-repo`；原样带入原仓两份通用 ADR：`0007-installer-versioned-with-template`、`0008-test-gate-baseline-diff`。
 
 **不改**：
 - 起飞批准仍是会话转录里人发的 `/opsx-apply` + 计划工件 mtime；铁律、`CLAUDE.md`、`template/CLAUDE.md.snippet`、`docs/WORKFLOW_zh.md` 维持 v2.0 原文。

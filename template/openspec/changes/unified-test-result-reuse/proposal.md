@@ -51,7 +51,7 @@
   - `opsx-propose` / `opsx-apply` 命令与同名 skill；
   - `template/openspec/schemas/intent-driven/schema.yaml` 的选测声明描述；
   - README。
-- **ADR**：新增 `DRAFT-baseline-reuse-via-dependency-anchor`，取代 `DRAFT-baseline-reuse-by-content-fingerprint` 的"跨 change 只复用全绿"与"只认测试文件 Δ"两项；新增 `DRAFT-gate-test-result-handoff-and-runner-contract`（检查与包装脚本的两份运行契约）。
+- **ADR**：新增 `0024-baseline-reuse-via-dependency-anchor`，取代 `0010-baseline-reuse-by-content-fingerprint` 的"跨 change 只复用全绿"与"只认测试文件 Δ"两项；新增 `0025-gate-test-result-handoff-and-runner-contract`（检查与包装脚本的两份运行契约）。
 - **兼容**：
   - 旧检查不读 `GATE_TEST_RESULT`，行为不变；
   - 旧的 `gate-scope.json` 不带新字段，行为不变；

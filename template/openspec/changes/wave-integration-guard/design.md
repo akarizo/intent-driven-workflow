@@ -14,7 +14,7 @@
 
 - Workflow 脚本不碰文件系统，状态只能经 args 进、经 agent 的返回值出；`agent()` 的并发位与缓存按调用顺序定位。
 - 自举飞行（本仓自己飞）时，工作流脚本用 `scriptPath` 指向 change worktree 里的 `template/.claude/workflows/opsx-apply.js`，在起飞那一刻载入，整趟飞行用的是起飞时的版本（等于拉分支时 main 的版本）；agent 定义与 hooks 由各 agent 在运行时从所在工作树读，随合回逐步变新（查实：记忆 `self-hosting-workflow-args`、`self-hosting-slice-deps`，`slice-resume-deterministic` design D9）。
-- 现行 ADR：`DRAFT-measurements-stay-out-of-plan-files`（脚本不写计划文件）、`DRAFT-gate-evidence-not-self-reported`（判据不由被门禁方提供）、`DRAFT-final-incremental-by-dependency-anchor`（锚点是可沿用的测试结论）、`DRAFT-executor-turn-tiers-by-owned-files`（档位按现存文件数、由脚本现算）、`DRAFT-test-ledger-outside-repo-follows-anchors`（锚点带逐用例耗时 `secs`）。
+- 现行 ADR：`0027-measurements-stay-out-of-plan-files`（脚本不写计划文件）、`0005-gate-evidence-not-self-reported`（判据不由被门禁方提供）、`0014-final-incremental-by-dependency-anchor`（锚点是可沿用的测试结论）、`0033-executor-turn-tiers-by-owned-files`（档位按现存文件数、由脚本现算）、`0032-test-ledger-outside-repo-follows-anchors`（锚点带逐用例耗时 `secs`）。
 - 方案页第 07 节 Q6 已定：不放宽所有权，只把发现提前、把重新批准做便宜。
 
 ### 调查一：owns 上限与宽通配的数据
@@ -61,7 +61,7 @@
 
 ## Decisions
 
-长期决策另立三份 ADR 草案：`DRAFT-wave-integration-check-and-cross-slice-fix`（D1–D5）、`DRAFT-owns-cap-follows-turn-tier`（D6、D7）、`DRAFT-retakeoff-skips-landed-slices`（D8）。
+长期决策另立三份 ADR 草案：`0038-wave-integration-check-and-cross-slice-fix`（D1–D5）、`0037-owns-cap-follows-turn-tier`（D6、D7）、`0039-retakeoff-skips-landed-slices`（D8）。
 
 ### D1 守护是检查的第三条命令 `slice`
 
@@ -192,7 +192,7 @@ integrator 的 wave 合回派发在原有步骤（提交飞行记录 → `merge`
 - 超限的报错写明两档的数字与出路：`owns: S3 的 owns 有 14 条，标准档须在 1–12 内（大片档 1–30；这一片要更多条目先写 "turns": "large"）`。
 - 只有 owns 多于 12 条的切片才需要数文件，其余切片不增加 git 调用。
 
-为什么挂在轮次档上而不另设一个量：两者要回答的是同一个问题「这是不是一个大切片」，`DRAFT-executor-turn-tiers-by-owned-files` 已经定了答案怎么算。小切片想要更多 owns 条目时写 `"turns": "large"`，等于明说「这一片比看上去大」，同时拿到更多轮次，两件事是一致的。
+为什么挂在轮次档上而不另设一个量：两者要回答的是同一个问题「这是不是一个大切片」，`0033-executor-turn-tiers-by-owned-files` 已经定了答案怎么算。小切片想要更多 owns 条目时写 `"turns": "large"`，等于明说「这一片比看上去大」，同时拿到更多轮次，两件事是一致的。
 
 否决（交接文档的两个方向）：
 

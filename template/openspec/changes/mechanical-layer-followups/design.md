@@ -32,7 +32,7 @@
 **Non-Goals:**
 - 不改 `merged-cleanup.py` 的判定逻辑与 `--protect` 的语义，只改头注释。
 - 不让 `show` 标出 frontmatter 实际值（用户 2026-11-20 选定只在 doctor 里报）。
-- 不改 ADR `DRAFT-mechanical-commands-run-in-isolated-subagent` 的措辞：ADR 只能 supersede，措辞问题不值得为此新开一份。
+- 不改 ADR `0044-mechanical-commands-run-in-isolated-subagent` 的措辞：ADR 只能 supersede，措辞问题不值得为此新开一份。
 - doctor 不改退出码；`[routing]` 段只报告。
 
 ## Decisions
@@ -118,4 +118,4 @@ step 2 的「原样展示」改为「原样放进最后一条回复」，step 5 
 ## Open Questions
 
 - 无。三项决策已在 2026-11-20 定下：全量汇报、doctor 加一节、保留原换行。
-- 与在役 ADR 一致：`DRAFT-mechanical-commands-run-in-isolated-subagent` 规定机械命令在不继承对话的子 agent 里运行，本 change 只补汇报约定与文档依据，不需要 supersede。
+- 与在役 ADR 一致：`0044-mechanical-commands-run-in-isolated-subagent` 规定机械命令在不继承对话的子 agent 里运行，本 change 只补汇报约定与文档依据，不需要 supersede。

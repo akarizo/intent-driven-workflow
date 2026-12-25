@@ -16,7 +16,7 @@
 - hooks 页：PreModelSwitch 只在 `/model`、模型选择器、`/config`、快速模式和 SDK 的 `set_model` 时运行。
 - sub-agents 页：子 agent 的工具集不含 AskUserQuestion；`context: fork` 的子 agent 看不到对话历史。
 
-在役 ADR：`DRAFT-execution-routing-by-config`。它规定执行层每个派发用途一个键、值只写模型名，「改注册表要新立 ADR」；规划期只用主会话或继承对话的 fork。
+在役 ADR：`0043-execution-routing-by-config`。它规定执行层每个派发用途一个键、值只写模型名，「改注册表要新立 ADR」；规划期只用主会话或继承对话的 fork。
 
 ## 探针与数据
 
@@ -174,5 +174,5 @@ install.sh [--upgrade] ── copy_tree .claude/（冲掉 frontmatter）
 
 ## Open Questions
 
-- `DRAFT-execution-routing-by-config` 决策第 1 条写死了「共 10 个」键。本 change 新立 `DRAFT-mechanical-commands-run-in-isolated-subagent`，只取代这一处键清单，其余条款在役。
+- `0043-execution-routing-by-config` 决策第 1 条写死了「共 10 个」键。本 change 新立 `0044-mechanical-commands-run-in-isolated-subagent`，只取代这一处键清单，其余条款在役。
 - 其余机械命令能否改成「参数必填 + fork」（如 `spec-html <change>`）：本次不做，它们没有被直接敲过的记录。

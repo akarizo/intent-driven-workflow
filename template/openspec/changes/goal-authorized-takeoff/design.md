@@ -32,7 +32,7 @@
 
 afa 00:42 的「起飞」只留下了 `queued_command` 附件和一条 `queue-operation remove`（`absorbed_mid_turn`），没有对应的 `user` 行。
 
-**约束**：在役 `ADR-DRAFT-gate-evidence-not-self-reported` 的决策 4 规定，人类审批证据 = `type: "user"` 行 + 晚于被批准物。本设计偏离了这两点，见 Open Questions，由新 ADR 部分取代。
+**约束**：在役 `ADR-0005-gate-evidence-not-self-reported` 的决策 4 规定，人类审批证据 = `type: "user"` 行 + 晚于被批准物。本设计偏离了这两点，见 Open Questions，由新 ADR 部分取代。
 
 **用户决策**（2026-11-10，AskUserQuestion）：
 
@@ -136,8 +136,8 @@ C4 · 容器图（轻量 C4 风格；★ 新增判据，◆ 修改）
 
 ## Open Questions
 
-- **在役 `ADR-DRAFT-gate-evidence-not-self-reported` 的决策 4 需要部分取代**。决策 4 把人类审批证据限定为 `type: "user"` 行，且必须晚于被批准物；本设计新增两类证据：
+- **在役 `ADR-0005-gate-evidence-not-self-reported` 的决策 4 需要部分取代**。决策 4 把人类审批证据限定为 `type: "user"` 行，且必须晚于被批准物；本设计新增两类证据：
   - goal 附件，并豁免新鲜度；
   - human 插话附件。
 
-  按 ADR 不可改的规则，新增 `DRAFT-goal-as-standing-takeoff-approval.md`，只取代决策 4。决策 1–3 继续在役：真值源四类、强制点在 hook、判不出 fail-closed / 异常 fail-open。
+  按 ADR 不可改的规则，新增 `0023-goal-as-standing-takeoff-approval.md`，只取代决策 4。决策 1–3 继续在役：真值源四类、强制点在 hook、判不出 fail-closed / 异常 fail-open。
