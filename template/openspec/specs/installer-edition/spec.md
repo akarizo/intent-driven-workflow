@@ -5,6 +5,7 @@
 
 > 部分条款已被后来的规格取代，冲突时以后者为准：
 > - 「升级保留用户的 settings.json」里 hooks 按命令串去重 → `hook-launch-root`：按「事件 + 脚本 + 参数」识别，同一模板 hook 只留一条
+> - 「openspec/ 只下发种子」的种子清单 → `install-scope-seed`、`routing-config-seeded`：另按条件种 `gate-scope.json`、补齐 `model-routing.json`
 
 ## Requirements
 ### Requirement: 安装器缺省从本仓下载

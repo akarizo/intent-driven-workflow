@@ -7,6 +7,7 @@
 > - 「只改测试文件时复用全量」「跨 change 复用全量」的复用条件 → `baseline-anchor-reuse`：非测试改动、别的 change 的预存红都可以经依赖图锚点复用
 > - 「基线记录内容指纹」里 `cmd_key` 不追踪被 source 的文件 → `baseline-anchor-reuse`：覆盖 shell 闭包
 > - 「只改测试文件时复用全量」里写 `gate.full_suite_sec` → `plan-hygiene`：耗时记在 `gate-baseline.json`，不写计划文件
+> - 「只改测试文件时复用全量」里要求候选基线 ok → `baseline-anchor-reuse`：本 change 的红基线只要测试部分有效（`test_ok` 为真），仍复用测试部分
 
 ## Requirements
 ### Requirement: 基线记录内容指纹

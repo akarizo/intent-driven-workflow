@@ -3,6 +3,9 @@
 ## Purpose
 全机测试锁的语义（独占 / 共享 / 不饿死 / 重入 / 放弃等待 / 回退）、门禁各命令的持锁方式、争抢时时间类判定降级、排队与耗时的留痕、`flight-doctor.py` 的归因与体检、随模板下发的说明。
 
+> 部分条款已被后来的规格取代，冲突时以后者为准：
+> - 「争抢时时间类判定降为警告」里只降 G10 → `tier-budgets`：G13、G14 同样降为警告
+
 ## Requirements
 ### Requirement: 全机测试锁区分独占与共享
 `flight-lock.py` SHALL 在锁目录（缺省 `~/.claude/flight-lock/`，环境变量 `FLIGHT_LOCK_DIR` 可改）下提供一把跨仓库、跨 worktree 共用的读写锁：独占持有与任何其他持有互斥，共享持有之间可以并存。有独占方在排队时，后来的共享方 MUST NOT 先于它拿到锁。持有者 SHALL 把方式、change、命令标签、pid 与起始时间写在锁目录里；排队方 SHALL 在第一次没拿到锁时立刻往 stderr 打印一行含「排队中」与持有者标签的提示，之后每 30 秒一行。持有进程退出（含被杀）后锁 MUST 自动释放。`flight-lock.py run <exclusive|shared> -- <命令>` SHALL 取锁后运行命令、以命令的退出码退出，并在 stderr 末尾打印一行 `flight-lock: <JSON>` 给出本次的方式、状态与排队秒数；`flight-lock.py status --json` SHALL 列出在世的持有者。

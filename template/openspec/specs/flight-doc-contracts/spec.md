@@ -1,10 +1,9 @@
 # flight-doc-contracts Specification
 
 ## Purpose
-pr-ship 自动修前问一次、propose 基线红即停、schema 的 verify 规则。
+propose 基线红即停、schema 的 verify 规则。
 
 > 部分条款已被后来的规格取代，冲突时以后者为准：
-> - 上面说明里的「pr-ship 自动修前问一次」 → `pr-ship-review-autofix`：已移除，直接自动修复
 > - 「基线红即停，verify 只跑测试」里基线红就不渲染 → `propose-parallel-baseline`：先渲染审批页，基线放后台
 
 ## Requirements

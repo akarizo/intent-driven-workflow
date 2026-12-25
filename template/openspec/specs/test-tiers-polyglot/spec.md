@@ -3,6 +3,9 @@
 ## Purpose
 分层文件的部件形态（root、test_files、paths / list 选择器、JUnit 契约、探针适配器与金丝雀自检），以及部件形态下的 lint、G12、逐部件运行的 baseline / final / preflight、G10 / G11、`tier_sec.parts`、驱动命令与 `test-tiers.py` 新子命令、文档。
 
+> 部分条款已被后来的规格取代，冲突时以后者为准：
+> - 「逐部件判定 G10 与 G11」里固定 3 秒 → `tier-budgets`：以部件单元层的 `case_sec` 为线，没写才是 3 秒；放行可带上限与期限
+
 ## Requirements
 ### Requirement: 分层文件的部件形态由 lint 校验
 分层文件 `<openspec 根>/test-tiers.json` 顶层含 `parts` 时为**部件形态**，否则为**简写形态**。简写形态的字段、校验与门禁行为 SHALL 与本 change 之前相同；简写形态里出现 `root` / `test_files` / `list` / `junit` / `probe` SHALL 按现有「未知字段」报错。

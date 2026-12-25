@@ -1,10 +1,10 @@
 # review-orchestration Specification
 
 ## Purpose
-规约多个 code review 守门点之间的编排契约——每个守门点审什么 diff 范围、审查状态如何跨守门点传递（水位线）、评审模式如何约束上报范围、以及未阻断 finding 如何上浮到人类 reviewer。它回答的是「谁审什么、谁不再重复审谁」，而不是「怎么审」（后者属于 `code-reviewer` agent 的 rubric，本 change 不改）。
+规约多个 code review 守门点之间的编排契约——每个守门点审什么 diff 范围、审查状态如何跨守门点传递（水位线）、评审模式如何约束上报范围、以及未阻断 finding 如何上浮到人类 reviewer。它回答的是「谁审什么、谁不再重复审谁」，而不是「怎么审」（后者属于 `code-reviewer` agent 的 rubric）。
 
 > 部分条款已被后来的规格取代，冲突时以后者为准：
-> - 整份：多层评审的水位线 → `flight-apply`：飞行模式每片只评审一次；本规格只用于 `/opsx-apply --gate=per-task`（ADR 0004 取代 0002）
+> - 整份：多层评审与水位线 → `flight-apply`（ADR 0004 取代 0002）：飞行模式不用水位线；只有 `/opsx-apply --gate=per-task` 的 legacy 流程还写水位线、做整合审，`/pr-ship`、验证阶段与评审员都不再读它
 
 ## Requirements
 ### Requirement: 守门通过的范围记录到 review 水位线

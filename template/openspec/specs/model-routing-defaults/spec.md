@@ -5,7 +5,8 @@
 
 > 部分条款已被后来的规格取代，冲突时以后者为准：
 > - 「低推理命令提供模型降级引导」 → `fork-mechanical-commands`：命令里不再建议中途切模型
-> - 「模型路由纪律随模板分发」里 env 优先级最高、传 `model` 无效 → `execution-model-routing`、`iron-rule-routing`：执行层派发显式传 model 与 effort
+> - 「模型路由纪律随模板分发」里 env 优先级最高、传 `model` 无效 → `execution-model-routing`：执行层派发显式传 model 与 effort；现行优先级见 `template/CLAUDE.md.snippet`：`model` 参数 > agent frontmatter > env > 主会话
+> - 「纯机械 subagent 派发点显式声明 Sonnet」 → `routing-docs`：按键取 `model-routing.py get` 的输出，不写死模型
 
 ## Requirements
 ### Requirement: subagent 默认降级到 Sonnet

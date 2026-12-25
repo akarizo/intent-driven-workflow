@@ -5,6 +5,8 @@ slice-gate 的成对检查扩展点：计划校验与仓库默认检查、运行
 
 > 部分条款已被后来的规格取代，冲突时以后者为准：
 > - 「计划里的检查配置与仓库默认检查由 lint 校验」的字段清单 → `slice-guards`：另允许 `slice`
+> - 「检查命令的运行契约」里 `GATE_PHASE` 只有 `baseline` 与 `final` → `slice-guards`、`wave-check`：另有 `slice` 与 `wave`
+> - 「preflight 按计划对账检查」里 `plan_sha` 只计 `[name, baseline]` → `slice-guards`：带 `slice` 的检查另计 `[name, slice]`
 
 ## Requirements
 ### Requirement: 计划里的检查配置与仓库默认检查由 lint 校验

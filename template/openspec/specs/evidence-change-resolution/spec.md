@@ -3,6 +3,9 @@
 ## Purpose
 test-evidence hook 的 change 定位顺序与禁猜。
 
+> 部分条款已被后来的规格取代，冲突时以后者为准：
+> - 「evidence 写入目标要么确定，要么不写」里有切片标记时写该 change 目录 → `slice-evidence-shared`：有标记时写 git 共用目录，记录结论时并回
+
 ## Requirements
 ### Requirement: evidence 写入目标要么确定，要么不写
 `test-evidence.py` 定位 change 目录 SHALL 依次尝试：根目录 `.openspec-slice` 标记 → 当前分支名形如 `worktree-<name>` 且 `openspec/changes/<name>` 存在 → `openspec/changes/*/tasks.md` 仍有未勾选项的 change **恰好一个**；三者都不成立时 MUST NOT 写任何文件。

@@ -5,8 +5,8 @@ final 以锚点为基准增量运行。涵盖嵌套会话防护、依赖图与�
 
 > 部分条款已被后来的规格取代，冲突时以后者为准：
 > - 「命中触发条件时 final 自动跑全量」里 Δ 含 `test-tiers.json` 就全量 → `tier-file-incremental`：按条目比对，只有单元层改动才全量
-> - 同一条里「没见过的非 Python 文件」 → `builtin-scope-precision`、`inert-paths`：工作流声明文件与仓库声明的无关路径不算
-> - 同一条里「没有可用锚点」 → `tests-only-final`：上次绿 final 之后只改了测试文件时，只重跑这些文件
+> - 同一条里不在任何依赖里的非 Python 文件 → `builtin-scope-precision`、`inert-paths`：工作流声明文件与仓库声明的无关路径不算
+> - 同一条里没有可用锚点 → `tests-only-final`：上次绿 final 之后只改了测试文件时，只重跑这些文件
 
 ## Requirements
 ### Requirement: 嵌套 pytest 会话不污染门禁的度量

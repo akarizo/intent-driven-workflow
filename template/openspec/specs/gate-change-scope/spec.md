@@ -3,6 +3,9 @@
 ## Purpose
 字节码与切片标记不算改动；final 新鲜度的记账文件口径。
 
+> 部分条款已被后来的规格取代，冲突时以后者为准：
+> - 「final 新鲜度只放行记账文件」里任何其它改动都让它过期 → `inert-paths`：仓库声明的无关路径也放行
+
 ## Requirements
 ### Requirement: 跑测试的副产物与切片标记不算切片改动
 未提交的 `__pycache__` 目录与 `.pyc` 文件是跑测试的副产物，SHALL NOT 计入切片改动（已提交的 SHALL 照常受所有权检查）；G3 源码配对 SHALL NOT 把 `.openspec-slice` 标记当成源码。

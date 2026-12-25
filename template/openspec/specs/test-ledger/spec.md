@@ -3,6 +3,9 @@
 ## Purpose
 门禁每次 baseline / final 留下逐用例账本（结局、耗时、所属层、实测或沿用），final 与基线对账得出「测试变更」，并在时间线、PR 正文与体检里可见；全程只报告、不判红，账本失败不影响门禁结论。
 
+> 部分条款已被后来的规格取代，冲突时以后者为准：
+> - 上面说明里的「全程只报告、不判红」 → `tier-budgets`：账本与对账本身不判红，但 G13、G14 用账本数据判红；区域用例不再计「变慢」
+
 ## Requirements
 ### Requirement: 门禁的每次测试运行留下逐用例结局与耗时的观测
 `slice-gate.py` SHALL 在门禁进程内维护一张观测表，`ledger_observations()` 返回它的副本；每条观测形如 `{"form": "nodeid" | "junit", "outcomes": {用例 id: 结局}, "secs": {用例 id: 秒}}`，另可带 `"tier": 层名`（上报方已经知道这批用例属于哪一层时）。三个入口各上报一次本次实测：`run_test_gate`（依赖图测到时 `form` 为 `nodeid`，用例 id 为仓库相对 nodeid，耗时为该用例 setup + call + teardown 之和；依赖图没测到而 junit 可解析时 `form` 为 `junit`，用例 id 为 `classname::name`，结局与耗时取自 junit）、`_pytest_outcomes`（`form` 为 `nodeid`，无论调用方是否传了 `durations` 都带耗时）、`run_part`（pytest 部件与适配器部件都报：`form` 为 `nodeid`，用例 id 与耗时取自它返回的 `secs`，`outcomes` 为空，`tier` 为 `unit`；`secs` 为 `None` 时不报）。`run_test_gate` 返回的依赖图 SHALL 多一个 `secs = {nodeid: 秒}`，其余键与含义不变。`run_test_gate` 带 `cwd` 运行时 MUST NOT 上报。上报与采集 MUST NOT 改变任何入口的既有返回值含义，也 MUST NOT 让测试运行失败。

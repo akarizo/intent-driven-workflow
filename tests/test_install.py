@@ -322,7 +322,7 @@ def _files_under(root):
 
 def _dev_artifact_names():
     """本仓自己的开发工件各取一个名字，按旧版安装器拷走时的样子：归档目录去掉日期前缀，已定号的 ADR 换回 DRAFT。"""
-    change = sorted(p.name[len("YYYY-MM-DD-"):] for p in (TEMPLATE_OPENSPEC / "changes" / "archive").iterdir())[0]
+    change = sorted(p.name[len("YYYY-MM-DD-"):] for p in (TEMPLATE_OPENSPEC / "changes" / "archive").iterdir() if p.is_dir())[0]
     adr = "DRAFT-" + sorted(p.name for p in (TEMPLATE_OPENSPEC / "adr").glob("[0-9]*.md"))[0][len("NNNN-"):]
     return change, adr
 

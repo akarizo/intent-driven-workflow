@@ -3,6 +3,9 @@
 ## Purpose
 final 把本次测试结果交给检查；易变变量契约；gate.test 环境带阶段与 change 名。
 
+> 部分条款已被后来的规格取代，冲突时以后者为准：
+> - 「final 把本次测试结果交给检查」里 `mode` 只有三个取值 → `tests-only-final`：另有 `tests-only`
+
 ## Requirements
 ### Requirement: final 把本次测试结果交给检查
 Rule: final 跑完 gate.test（全量、内建增量或 `gate.impacted`）之后、运行任何 `gate.checks` 的 `final` 之前，SHALL 写出结果文件 `<git common dir>/flight-gate-checks/<change>/.gate-test-result.json`，并在每项检查的环境里设 `GATE_TEST_RESULT=<该文件绝对路径>`。

@@ -19,7 +19,7 @@
 2. **起点**：本仓 main 以原仓 `stable-v2.0`（`49533dd`）为起点，保留完整历史与 `stable-v1.0`、`stable-v2.0` 两个 tag。
 3. **与原仓不做同步**：原仓的改进按需以本仓的 change 摘取，每次在 proposal 里写明原仓 PR 与 commit；只摘不依赖插件的部分，依赖插件的思路要在本仓重新设计、另立 change。
 4. **分发**：`install.sh` 缺省从本仓下载；两个版本之间的切换走 `--upgrade`；安装器检测到仍启用的 flight 插件时只提示、不代卸载。
-5. **带入的 ADR**：原仓的 `0007-installer-versioned-with-template`、`0008-test-gate-baseline-diff` 随本 change 原样带入、在本仓生效；它们正文里提到的 Mod 侧 ADR 与 flight 插件只存在于原仓。
+5. **带入的 ADR**：原仓的 `DRAFT-installer-versioned-with-template`、`DRAFT-test-gate-baseline-diff`（本仓编号 0007、0008）随本 change 原样带入、在本仓生效；它们正文里提到的 Mod 侧 ADR 与 flight 插件只存在于原仓。
 
 ## Consequences
 

@@ -5,6 +5,7 @@
 
 > 部分条款已被后来的规格取代，冲突时以后者为准：
 > - 「final 之后只改记账文件的 commit 不使 final 过期」的放行清单 → `gate-change-scope`、`inert-paths`：同一 changes 根下任一 change 的记账文件、仓库声明的无关路径也放行
+> - 同一条里要求 final 的 commit 是 HEAD 的祖先 → `incremental-final`：只比较两棵树的差异，不要求祖先关系
 
 ## Requirements
 ### Requirement: final 之后只改记账文件的 commit 不使 final 过期

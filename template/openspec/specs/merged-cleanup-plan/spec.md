@@ -3,6 +3,9 @@
 ## Purpose
 合并后清理的判定与执行脚本。包括合并状态、是否需要 `--force` 及原因、档位、按 git 规则推算 `-d` 可行性、target 同步、子仓提交存活校验、`apply` 只执行 `safe` 档。
 
+> 部分条款已被后来的规格取代，冲突时以后者为准：
+> - 「合并状态与档位由脚本判定」里未合入 target 一律 `keep` → `merged-cleanup-agent-worktrees`：`.claude/worktrees/` 下已合进别的分支、或所属 change 已落地的，另行分档
+
 ## Requirements
 ### Requirement: 合并状态与档位由脚本判定
 Rule: 脚本 `merged-cleanup.py plan` SHALL 对每个 linked worktree、本地 `worktree-*` 分支、已合并的远端 `worktree-*` 分支、已落地 change 的 `refs/flight/*` 各输出一项。每项包含：
