@@ -34,8 +34,9 @@ CAP_ITEM_RE = re.compile(r"^`?([^`:]+)`?\s*:\s*(.+)$")
 TASK_ITEM_RE = re.compile(r"^\s*-\s+\[( |x|X)\]\s+(.*)$")
 MERMAID_RE = re.compile(r"```mermaid\n(.*?)```", re.S)
 DECISION_RISK_RE = re.compile(r"decision|risk|trade", re.I)
-ADR_STATUS_RE = re.compile(r"(?m)^Status:\s*(.+)$")
-ADR_SUPERSEDES_RE = re.compile(r"(?m)^Supersedes:\s*(.+)$")
+ADR_STATUS_RE = re.compile(r"(?m)^(?:- )?Status:\s*(.+)$")
+ADR_SUPERSEDES_RE = re.compile(r"(?m)^(?:- )?Supersedes:\s*(.+)$")
+ADR_PARTIAL_RE = re.compile(r"仅|只取代|部分")  # Supersedes 行写了这些 = 只取代一部分，被取代的那份仍在役
 ADR_TITLE_RE = re.compile(r"(?m)^#\s+(.+)$")
 
 BLOCK_NAMES = (
@@ -325,7 +326,7 @@ def scan_adrs(change_dir):
         status_m = ADR_STATUS_RE.search(text)
         status = status_m.group(1).strip() if status_m else "unknown"
         sup_m = ADR_SUPERSEDES_RE.search(text)
-        if sup_m:
+        if sup_m and not ADR_PARTIAL_RE.search(sup_m.group(1)):
             superseded.update(re.findall(r"\d{4}", sup_m.group(1)))
         title_m = ADR_TITLE_RE.search(text)
         title = title_m.group(1).strip() if title_m else fname
